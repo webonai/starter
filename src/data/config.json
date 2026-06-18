@@ -1,111 +1,514 @@
 {
-  "meta": { "siteName": "Starter", "description": "Generic block-based starter." },
-  "theme": { "name": "starter", "mode": "light" },
+  "meta": {
+    "siteName": "Aether Studio",
+    "description": "Digital product design and engineering studio.",
+    "favicon": "/favicon.ico"
+  },
+  "theme": {
+    "name": "modern",
+    "mode": "light",
+    "colors": {
+      "light": {
+        "primary": "#0f766e",
+        "primaryForeground": "#ecfeff",
+        "secondary": "#0f172a",
+        "secondaryForeground": "#e2e8f0",
+        "accent": "#f59e0b",
+        "accentForeground": "#1f2937",
+        "destructive": "#ef4444",
+        "destructiveForeground": "#fef2f2",
+        "muted": "#eef6f7",
+        "mutedForeground": "#52717a",
+        "card": "#ffffff",
+        "cardForeground": "#0f172a",
+        "popover": "#ffffff",
+        "popoverForeground": "#0f172a",
+        "background": "#f8fbfc",
+        "foreground": "#0f172a",
+        "border": "#d7e7ea",
+        "input": "#d7e7ea",
+        "ring": "#0f766e",
+        "neutral": "#edf4f6"
+      },
+      "dark": {
+        "primary": "#14b8a6",
+        "primaryForeground": "#042f2e",
+        "secondary": "#0f172a",
+        "secondaryForeground": "#e2e8f0",
+        "accent": "#fbbf24",
+        "accentForeground": "#422006",
+        "destructive": "#f87171",
+        "destructiveForeground": "#450a0a",
+        "muted": "#102730",
+        "mutedForeground": "#89a3ad",
+        "card": "#08141a",
+        "cardForeground": "#e2edf2",
+        "popover": "#08141a",
+        "popoverForeground": "#e2edf2",
+        "background": "#051017",
+        "foreground": "#dbe7ec",
+        "border": "#1f3541",
+        "input": "#1f3541",
+        "ring": "#14b8a6",
+        "neutral": "#102730"
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "heading": "Playfair Display",
+        "body": "Inter",
+        "mono": "monospace"
+      },
+      "fontSize": { "xs": "0.75rem", "sm": "0.875rem", "base": "1rem", "lg": "1.125rem", "xl": "1.25rem", "2xl": "1.5rem", "3xl": "1.875rem", "4xl": "2.25rem", "5xl": "3rem", "6xl": "3.75rem" },
+      "fontWeight": { "thin": "100", "extralight": "200", "light": "300", "normal": "400", "medium": "500", "semibold": "600", "bold": "700", "extrabold": "800", "black": "900" },
+      "lineHeight": { "none": "1", "tight": "1.25", "snug": "1.375", "normal": "1.5", "relaxed": "1.7", "loose": "2" },
+      "letterSpacing": { "tighter": "-0.04em", "tight": "-0.02em", "normal": "0em", "wide": "0.025em", "wider": "0.05em", "widest": "0.1em" }
+    },
+    "spacing": { "0": "0px", "1": "0.25rem", "2": "0.5rem", "3": "0.75rem", "4": "1rem", "5": "1.25rem", "6": "1.5rem", "8": "2rem", "10": "2.5rem", "12": "3rem", "16": "4rem", "20": "5rem", "24": "6rem", "32": "8rem", "40": "10rem", "48": "12rem", "56": "14rem", "64": "16rem" },
+    "borderRadius": { "none": "0px", "sm": "0.2rem", "base": "0.35rem", "md": "0.55rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.25rem", "3xl": "1.75rem", "full": "9999px" },
+    "shadows": {
+      "light": {
+        "sm": "0 1px 2px 0 rgb(15 23 42 / 0.05)",
+        "base": "0 3px 8px -2px rgb(15 23 42 / 0.08)",
+        "md": "0 10px 20px -8px rgb(15 23 42 / 0.12)",
+        "lg": "0 16px 28px -10px rgb(15 23 42 / 0.16)",
+        "xl": "0 26px 40px -14px rgb(15 23 42 / 0.2)",
+        "2xl": "0 36px 56px -20px rgb(15 23 42 / 0.24)",
+        "none": "none"
+      },
+      "dark": {
+        "sm": "0 1px 2px 0 rgb(0 0 0 / 0.35)",
+        "base": "0 3px 8px -2px rgb(0 0 0 / 0.4)",
+        "md": "0 10px 20px -8px rgb(0 0 0 / 0.45)",
+        "lg": "0 16px 28px -10px rgb(0 0 0 / 0.5)",
+        "xl": "0 26px 40px -14px rgb(0 0 0 / 0.55)",
+        "2xl": "0 36px 56px -20px rgb(0 0 0 / 0.65)",
+        "none": "none"
+      }
+    },
+    "borderWidth": { "0": "0px", "1": "1px", "2": "2px", "4": "4px", "8": "8px" },
+    "opacity": { "0": "0", "5": "0.05", "10": "0.1", "20": "0.2", "25": "0.25", "30": "0.3", "40": "0.4", "50": "0.5", "60": "0.6", "70": "0.7", "75": "0.75", "80": "0.8", "90": "0.9", "95": "0.95", "100": "1" },
+    "transitions": {
+      "none": "none",
+      "all": "all 300ms cubic-bezier(0.22, 1, 0.36, 1)",
+      "colors": "color, background-color, border-color, text-decoration-color, fill, stroke 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+      "opacity": "opacity 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+      "shadow": "box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+      "transform": "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "animation": {
+      "duration": { "fast": "160ms", "normal": "320ms", "slow": "500ms", "slower": "900ms" },
+      "easing": {
+        "linear": "linear",
+        "in": "cubic-bezier(0.4, 0, 1, 1)",
+        "out": "cubic-bezier(0, 0, 0.2, 1)",
+        "inOut": "cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    "breakpoints": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px",
+      "2xl": "1536px"
+    },
+    "container": {
+      "padding": "1rem",
+      "maxWidth": "1280px"
+    },
+    "zIndex": {
+      "0": "0",
+      "10": "10",
+      "20": "20",
+      "30": "30",
+      "40": "40",
+      "50": "50",
+      "auto": "auto"
+    }
+  },
   "layout": {
     "pages": [
       {
         "slug": "about",
         "title": "About",
         "href": "/about",
-        "headline": { "text": "About" },
-        "subtext": { "text": "Who we are." },
-        "body": { "text": "Replace this with your company story." }
+        "headline": { "text": "About Aether Studio" },
+        "subtext": { "text": "A compact team designing calm, high-performing products." },
+        "body": { "text": "We combine product strategy, design systems, and frontend engineering to help teams ship digital products that feel intentional." }
       },
       {
         "slug": "contact",
         "title": "Contact",
         "href": "/contact",
-        "headline": { "text": "Contact" },
-        "subtext": { "text": "How to reach us." },
-        "body": { "text": "Replace this with your contact channels." }
+        "headline": { "text": "Let us build your next release" },
+        "subtext": { "text": "Share your roadmap and timeline." },
+        "body": { "text": "For projects, partnerships, or advisory work, contact hello@aetherstudio.co." }
       }
     ],
     "sections": [
       {
-        "id": "starter-nav",
+        "id": "aether-nav",
         "type": "blocks",
         "enabled": true,
         "data": {
-          "container": { "enabled": true, "className": "sticky top-0 z-50 py-0 sm:py-0 lg:py-0 border-b border-border/50 bg-background/95 backdrop-blur" },
-          "innerWrapper": { "enabled": true, "className": "container mx-auto px-6 lg:px-8 py-0" },
+          "container": {
+            "enabled": true,
+            "className": "sticky top-0 z-50 py-0 sm:py-0 lg:py-0 border-b border-border/70 bg-background/85 backdrop-blur-xl"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-4 lg:px-6 py-0"
+          },
           "blocks": [
             {
               "type": "headerBar",
               "enabled": true,
-              "className": "h-16",
-              "brandText": "Starter",
+              "className": "h-12",
+              "brandText": "Aether Studio",
               "brandHref": "/",
-              "links": [{ "text": "Features", "href": "#features" }, { "text": "About", "href": "/about" }, { "text": "Contact", "href": "/contact" }],
-              "ctaText": "Get Started",
-              "ctaHref": "#cta"
+              "brandTextClassName": "text-[11px] font-semibold tracking-[0.12em] uppercase",
+              "links": [
+                { "text": "Work", "href": "#features", "className": "text-xs font-medium text-foreground/75 transition-colors hover:text-foreground" },
+                { "text": "Process", "href": "#process", "className": "text-xs font-medium text-foreground/75 transition-colors hover:text-foreground" },
+                { "text": "About", "href": "/about", "className": "text-xs font-medium text-foreground/75 transition-colors hover:text-foreground" },
+                { "text": "Contact", "href": "/contact", "className": "text-xs font-medium text-foreground/75 transition-colors hover:text-foreground" }
+              ],
+              "ctaText": "Start Project",
+              "ctaHref": "#cta",
+              "ctaClassName": "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
             }
           ]
         }
       },
       {
-        "id": "starter-hero",
+        "id": "aether-hero",
         "type": "blocks",
         "enabled": true,
         "data": {
-          "container": { "enabled": true, "className": "bg-background py-20 sm:py-24 lg:py-28" },
-          "innerWrapper": { "enabled": true, "className": "container mx-auto px-6 lg:px-8 space-y-8" },
+          "container": {
+            "enabled": true,
+            "className": "relative overflow-hidden bg-[radial-gradient(circle_at_15%_20%,rgba(15,118,110,0.16),transparent_45%),radial-gradient(circle_at_85%_15%,rgba(245,158,11,0.14),transparent_45%),linear-gradient(to_bottom,#f8fbfc,#f8fbfc)] py-20 sm:py-24 lg:py-28"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-8 space-y-10"
+          },
           "blocks": [
-            { "type": "heading", "enabled": true, "text": "A Simple Starter For New Projects", "level": 1, "align": "center", "size": "lg", "className": "text-5xl sm:text-6xl font-bold tracking-tight text-foreground" },
-            { "type": "paragraph", "enabled": true, "text": "Edit JSON, change content, ship faster.", "align": "center", "size": "md", "className": "max-w-3xl text-muted-foreground" },
-            { "type": "buttonRow", "enabled": true, "align": "center", "buttons": [{ "text": "Start", "href": "#cta", "variant": "primary" }, { "text": "About", "href": "/about", "variant": "secondary" }] }
-          ]
-        }
-      },
-      {
-        "id": "starter-features",
-        "type": "blocks",
-        "enabled": true,
-        "data": {
-          "container": { "enabled": true, "id": "features", "className": "bg-muted/30 py-20 sm:py-24 lg:py-28" },
-          "innerWrapper": { "enabled": true, "className": "container mx-auto px-6 lg:px-8 space-y-8" },
-          "blocks": [
-            { "type": "heading", "enabled": true, "text": "Built To Be Customized", "level": 2, "align": "center", "size": "md", "className": "text-4xl sm:text-5xl font-bold tracking-tight text-foreground" },
             {
-              "type": "cards",
+              "type": "heading",
+              "enabled": true,
+              "text": "Design-forward digital products with engineering precision.",
+              "level": 1,
+              "align": "center",
+              "size": "lg",
+              "className": "font-heading text-balance text-5xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-6xl lg:text-7xl animate-fade-up"
+            },
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "We help startups and product teams launch polished web experiences, from strategy to implementation.",
+              "align": "center",
+              "size": "md",
+              "className": "max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg animate-fade-up [animation-delay:120ms]"
+            },
+            {
+              "type": "buttonRow",
+              "enabled": true,
+              "align": "center",
+              "buttons": [
+                {
+                  "text": "Book Intro Call",
+                  "href": "#cta",
+                  "variant": "primary",
+                  "className": "rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                },
+                {
+                  "text": "View Capabilities",
+                  "href": "#features",
+                  "variant": "secondary",
+                  "className": "rounded-xl border-2 border-border bg-background/70 px-6 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:bg-accent/20"
+                }
+              ]
+            },
+            {
+              "type": "image",
               "enabled": true,
               "size": "lg",
-              "items": [
-                { "title": "Block-Based", "text": "Compose pages with reusable primitives.", "href": "#", "linkText": "Learn more" },
-                { "title": "Theme Aware", "text": "Swap brand look in one config.", "href": "#", "linkText": "Learn more" },
-                { "title": "Editor Ready", "text": "Supports visual editing paths.", "href": "#", "linkText": "Learn more" }
+              "src": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2000&q=80",
+              "alt": "Team reviewing product UI on large monitor",
+              "className": "relative aspect-[16/8] overflow-hidden rounded-[1.5rem] border border-border/70 shadow-2xl animate-fade-up [animation-delay:220ms]"
+            },
+            {
+              "type": "statsRow",
+              "enabled": true,
+              "align": "center",
+              "size": "lg",
+              "statItems": [
+                { "icon": "Sparkles", "value": "90+", "label": "Product launches" },
+                { "icon": "Gauge", "value": "38%", "label": "Avg. conversion uplift" },
+                { "icon": "Clock3", "value": "6 weeks", "label": "From kickoff to MVP" }
               ]
             }
           ]
         }
       },
       {
-        "id": "starter-cta",
+        "id": "aether-features",
         "type": "blocks",
         "enabled": true,
         "data": {
-          "container": { "enabled": true, "id": "cta", "className": "bg-primary py-20 sm:py-24 lg:py-28 text-primary-foreground" },
-          "innerWrapper": { "enabled": true, "className": "container mx-auto px-6 lg:px-8 space-y-6" },
+          "container": {
+            "enabled": true,
+            "id": "features",
+            "className": "bg-muted/45 py-20 sm:py-24 lg:py-28"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-8 space-y-8"
+          },
           "blocks": [
-            { "type": "heading", "enabled": true, "text": "Ready To Launch?", "level": 2, "align": "center", "size": "md", "className": "text-4xl sm:text-5xl font-bold tracking-tight" },
-            { "type": "paragraph", "enabled": true, "text": "Replace content and publish quickly.", "align": "center", "size": "md", "className": "max-w-3xl text-primary-foreground/90" },
-            { "type": "formRow", "enabled": true, "inputPlaceholder": "you@company.com", "buttonText": "Request Demo" }
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "Core Capabilities",
+              "align": "center",
+              "size": "sm",
+              "className": "text-xs font-semibold uppercase tracking-[0.2em] text-primary"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "Built for teams that care about craft and outcomes.",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "font-heading text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
+            },
+            {
+              "type": "cards",
+              "enabled": true,
+              "size": "lg",
+              "className": "items-stretch",
+              "items": [
+                {
+                  "icon": "Layers3",
+                  "iconClassName": "mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/60 bg-background/80 text-primary shadow-sm",
+                  "title": "Design Systems",
+                  "text": "Token-driven systems and reusable components for fast, consistent shipping.",
+                  "src": "https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=1600&q=80",
+                  "alt": "Design system wireframes",
+                  "href": "#",
+                  "linkText": "Explore workflow",
+                  "className": "animate-fade-up"
+                },
+                {
+                  "icon": "Rocket",
+                  "iconClassName": "mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/60 bg-background/80 text-primary shadow-sm",
+                  "title": "Launch Engineering",
+                  "text": "Modern Next.js implementations focused on speed, accessibility, and maintainability.",
+                  "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+                  "alt": "Developer workstation with code",
+                  "href": "#",
+                  "linkText": "See stack",
+                  "className": "animate-fade-up [animation-delay:110ms]"
+                },
+                {
+                  "icon": "LineChart",
+                  "iconClassName": "mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/60 bg-background/80 text-primary shadow-sm",
+                  "title": "Growth Optimization",
+                  "text": "Iterative experiments and analytics improvements that convert engagement into revenue.",
+                  "src": "https://images.unsplash.com/photo-1551281044-8b7e4b1c9fcd?auto=format&fit=crop&w=1600&q=80",
+                  "alt": "Analytics dashboard charts",
+                  "href": "#",
+                  "linkText": "Review results",
+                  "className": "animate-fade-up [animation-delay:220ms]"
+                }
+              ]
+            }
           ]
         }
       },
       {
-        "id": "starter-footer",
+        "id": "aether-process",
         "type": "blocks",
         "enabled": true,
         "data": {
-          "container": { "enabled": true, "className": "bg-background border-t border-border py-14" },
-          "innerWrapper": { "enabled": true, "className": "container mx-auto px-6 lg:px-8 space-y-6" },
+          "container": {
+            "enabled": true,
+            "id": "process",
+            "className": "bg-background py-20 sm:py-24 lg:py-28"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-8 space-y-8"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:2",
+              "leftBlocks": [
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "A simple process with measurable checkpoints.",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "From discovery to release, every phase is scoped, documented, and tested.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-muted-foreground"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "cards",
+                  "enabled": true,
+                  "size": "lg",
+                  "className": "grid-cols-1 md:grid-cols-2",
+                  "items": [
+                    {
+                      "icon": "Search",
+                      "title": "Discover",
+                      "text": "Audit your product, goals, and technical constraints.",
+                      "meta": "Week 1",
+                      "className": "bg-gradient-to-b from-background to-muted/50"
+                    },
+                    {
+                      "icon": "PencilRuler",
+                      "title": "Design",
+                      "text": "Rapid concepting and validated UI direction.",
+                      "meta": "Week 2",
+                      "className": "bg-gradient-to-b from-background to-muted/50"
+                    },
+                    {
+                      "icon": "Code2",
+                      "title": "Build",
+                      "text": "Production implementation with performance budgets.",
+                      "meta": "Week 3-5",
+                      "className": "bg-gradient-to-b from-background to-muted/50"
+                    },
+                    {
+                      "icon": "BadgeCheck",
+                      "title": "Launch",
+                      "text": "QA hardening, analytics setup, and rollout support.",
+                      "meta": "Week 6",
+                      "className": "bg-gradient-to-b from-background to-muted/50"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "aether-cta",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "cta",
+            "className": "relative overflow-hidden bg-[linear-gradient(120deg,#0f766e,#115e59_40%,#0f172a)] py-20 sm:py-24 lg:py-28 text-primary-foreground"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-8 space-y-6"
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "Ready to ship something remarkable?",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "font-heading text-4xl font-semibold tracking-tight sm:text-5xl animate-fade-in"
+            },
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "Tell us what you are building. We reply with a scoped plan in 48 hours.",
+              "align": "center",
+              "size": "md",
+              "className": "max-w-3xl text-primary-foreground/90"
+            },
+            {
+              "type": "formRow",
+              "enabled": true,
+              "inputType": "email",
+              "inputPlaceholder": "name@company.com",
+              "buttonText": "Request Proposal",
+              "buttonHref": "/contact",
+              "className": "mx-auto"
+            }
+          ]
+        }
+      },
+      {
+        "id": "aether-footer",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-background border-t border-border py-14"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-8 space-y-8"
+          },
           "blocks": [
             {
               "type": "split",
               "enabled": true,
               "ratio": "2:1",
-              "leftBlocks": [{ "type": "paragraph", "enabled": true, "text": "Starter", "align": "left", "size": "sm", "className": "text-xs uppercase tracking-[0.14em] text-muted-foreground" }],
-              "rightBlocks": [{ "type": "linkList", "enabled": true, "className": "justify-start lg:justify-end gap-x-5 text-sm", "links": [{ "text": "About", "href": "/about" }, { "text": "Contact", "href": "/contact" }, { "text": "Privacy", "href": "/privacy" }] }]
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Aether Studio",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs uppercase tracking-[0.18em] text-muted-foreground"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Product design and frontend engineering for ambitious teams.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "max-w-md text-sm text-muted-foreground"
+                },
+                {
+                  "type": "socialIcons",
+                  "enabled": true,
+                  "items": [
+                    { "title": "Github", "href": "https://github.com", "icon": "Github" },
+                    { "title": "Linkedin", "href": "https://linkedin.com", "icon": "Linkedin" },
+                    { "title": "X", "href": "https://x.com", "icon": "Twitter" }
+                  ]
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "justify-start lg:justify-end gap-x-6 gap-y-3 text-sm",
+                  "links": [
+                    { "text": "About", "href": "/about", "icon": "Building2" },
+                    { "text": "Contact", "href": "/contact", "icon": "Mail" },
+                    { "text": "Privacy", "href": "/privacy", "icon": "ShieldCheck" }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -114,9 +517,15 @@
   },
   "sections": {
     "dynamicPage": {
-      "container": { "className": "bg-background" },
-      "innerWrapper": { "className": "container mx-auto px-6 py-16 lg:px-8 lg:py-24" },
-      "contentWrapper": { "className": "mx-auto max-w-4xl text-center" }
+      "container": {
+        "className": "bg-background"
+      },
+      "innerWrapper": {
+        "className": "container mx-auto px-6 py-16 lg:px-8 lg:py-24"
+      },
+      "contentWrapper": {
+        "className": "mx-auto max-w-4xl text-center"
+      }
     }
   }
 }

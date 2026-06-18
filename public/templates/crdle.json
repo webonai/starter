@@ -1,0 +1,912 @@
+{
+    "meta":  {
+                 "siteName":  "CRDLE",
+                 "description":  "CRDLE - offshore hiring and support teams"
+             },
+    "theme":  {
+                  "name":  "modern",
+                  "mode":  "light",
+                  "colors":  {
+                                 "light":  {
+                                               "primary":  "#d7a33f",
+                                               "primaryForeground":  "#111111",
+                                               "secondary":  "#0f5b50",
+                                               "secondaryForeground":  "#ffffff",
+                                               "accent":  "#e8c064",
+                                               "accentForeground":  "#111111",
+                                               "destructive":  "#ef4444",
+                                               "destructiveForeground":  "#fef2f2",
+                                               "muted":  "#f3f6f5",
+                                               "mutedForeground":  "#4b5563",
+                                               "card":  "#ffffff",
+                                               "cardForeground":  "#111111",
+                                               "popover":  "#ffffff",
+                                               "popoverForeground":  "#111111",
+                                               "background":  "#ffffff",
+                                               "foreground":  "#111111",
+                                               "border":  "#dbe3e0",
+                                               "input":  "#dbe3e0",
+                                               "ring":  "#d7a33f",
+                                               "neutral":  "#f4f4f5"
+                                           }
+                             },
+                  "typography":  {
+                                     "fontFamily":  {
+                                                        "heading":  "Open Sans",
+                                                        "body":  "Lato",
+                                                        "mono":  "Roboto"
+                                                    }
+                                 }
+              },
+    "layout":  {
+                   "order":  [
+
+                             ],
+                   "hiddenSections":  [
+                                          "header",
+                                          "hero",
+                                          "features",
+                                          "testimonials",
+                                          "faq",
+                                          "blog",
+                                          "cta",
+                                          "footer"
+                                      ],
+                   "sections":  [
+                                    {
+                                        "id":  "crdle-hero",
+                                        "type":  "blocks",
+                                        "enabled":  true,
+                                        "data":  {
+                                                     "container":  {
+                                                                       "enabled":  true,
+                                                                       "className":  "relative top-0 left-0 w-screen max-w-none m-0 p-0 py-0 sm:py-0 lg:py-0 overflow-hidden"
+                                                                   },
+                                                     "innerWrapper":  {
+                                                                          "enabled":  true,
+                                                                          "className":  "w-full max-w-none m-0 p-0 px-0 sm:px-0 lg:px-0 space-y-0"
+                                                                      },
+                                                     "blocks":  [
+                                                                    {
+                                                                        "type":  "group",
+                                                                        "enabled":  true,
+                                                                        "className":  "absolute inset-x-0 top-0 z-40",
+                                                                        "blocks":  [
+                                                                                       {
+                                                                                           "type":  "headerBar",
+                                                                                           "enabled":  true,
+                                                                                           "className":  "mx-auto h-20 w-full max-w-[1280px] px-4 lg:px-8",
+                                                                                           "brandHref":  "/",
+                                                                                           "brandImageSrc":  "https://static.showit.co/400/X6vIKCSkwNVnhRvrETQYGA/113236/crdle-logo-white-orange.png",
+                                                                                           "brandImageAlt":  "CRDLE",
+                                                                                           "brandImageClassName":  "h-14 w-auto",
+                                                                                           "links":  [
+                                                                                                         {
+                                                                                                             "text":  "Services",
+                                                                                                             "href":  "#services",
+                                                                                                             "className":  "capitalize leading-[1.12] tracking-[0.1em] text-[24px] text-left [font-family:\u0027Open_Sans\u0027] font-medium not-italic text-white transition-colors hover:text-white/80"
+                                                                                                         },
+                                                                                                         {
+                                                                                                             "text":  "About",
+                                                                                                             "href":  "/about",
+                                                                                                             "className":  "capitalize leading-[1.12] tracking-[0.1em] text-[24px] text-left [font-family:\u0027Open_Sans\u0027] font-medium not-italic text-white transition-colors hover:text-white/80"
+                                                                                                         },
+                                                                                                         {
+                                                                                                             "text":  "Contact",
+                                                                                                             "href":  "#cta",
+                                                                                                             "className":  "capitalize leading-[1.12] tracking-[0.1em] text-[24px] text-left [font-family:\u0027Open_Sans\u0027] font-medium not-italic text-white transition-colors hover:text-white/80"
+                                                                                                         }
+                                                                                                     ],
+                                                                                           "ctaText":  "Book A Call",
+                                                                                           "ctaHref":  "#cta",
+                                                                                           "ctaClassName":  "rounded-full bg-primary px-7 py-3 text-lg font-semibold tracking-wide text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                                                                                       }
+                                                                                   ]
+                                                                    },
+                                                                    {
+                                                                        "type":  "heroOverlay",
+                                                                        "enabled":  true,
+                                                                        "variant":  "fullWidth",
+                                                                        "src":  "https://static.showit.co/3200/T6IBppeWab8GDaj_B8iRUw/113236/kent_upgrade.png",
+                                                                        "alt":  "CRDLE hero background",
+                                                                        "minHeightClassName":  "min-h-screen",
+                                                                        "className":  "relative overflow-hidden w-full min-h-screen bg-[#0f4d45]",
+                                                                        "overlayClassName":  "absolute inset-0 z-10 bg-gradient-to-r from-[#0f4d45]/95 via-[#0f4d45]/86 to-[#0f4d45]/95",
+                                                                        "contentClassName":  "relative z-20 mx-auto min-h-screen w-full max-w-[1280px] px-4 lg:px-8 flex items-center pt-28 pb-14 sm:pt-32 sm:pb-20",
+                                                                        "blocks":  [
+                                                                                       {
+                                                                                           "type":  "split",
+                                                                                           "enabled":  true,
+                                                                                           "ratio":  "1:1",
+                                                                                           "className":  "items-center gap-10 lg:gap-14",
+                                                                                           "leftBlocks":  [
+                                                                                                              {
+                                                                                                                  "type":  "heading",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "Build Your",
+                                                                                                                  "level":  1,
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "max-w-[620px] [font-family:\u0027Open_Sans\u0027] text-[60px] font-bold leading-[1.12] tracking-[0em] capitalize text-white"
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "heading",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "Dream Team",
+                                                                                                                  "level":  1,
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "max-w-[620px] [font-family:\u0027Open_Sans\u0027] text-[60px] font-bold italic leading-[1.12] tracking-[0em] capitalize text-primary"
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "heading",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "For A Fraction Of The Cost",
+                                                                                                                  "level":  1,
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "max-w-[620px] [font-family:\u0027Open_Sans\u0027] text-[60px] font-bold leading-[1.12] tracking-[0em] capitalize text-white"
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "paragraph",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "No language barriers. No risky hires. Just straight-up results (and yup - great accents).",
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "max-w-[680px] text-xl leading-[1.35] text-white"
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "buttonRow",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "align":  "left",
+                                                                                                                  "buttons":  [
+                                                                                                                                  {
+                                                                                                                                      "text":  "Book A Call",
+                                                                                                                                      "href":  "#cta",
+                                                                                                                                      "variant":  "primary",
+                                                                                                                                      "className":  "rounded-full bg-primary px-8 py-3 text-xl font-semibold tracking-wide text-primary-foreground shadow-2xl transition-all duration-300 hover:-translate-y-0.5"
+                                                                                                                                  }
+                                                                                                                              ]
+                                                                                                              }
+                                                                                                          ],
+                                                                                           "rightBlocks":  [
+                                                                                                               {
+                                                                                                                   "type":  "cards",
+                                                                                                                   "enabled":  true,
+                                                                                                                   "size":  "lg",
+                                                                                                                   "className":  "w-full max-w-none ml-0 pt-8 lg:pt-10 lg:grid-cols-1",
+                                                                                                                   "items":  [
+                                                                                                                                 {
+                                                                                                                                     "title":  "Customer Service Rep",
+                                                                                                                                     "text":  "Empathetic, patient, and focused on creating great experiences.",
+                                                                                                                                     "className":  "border-[#d7a33f]/35 bg-[#12574d]/95 text-white",
+                                                                                                                                     "titleClassName":  "text-primary",
+                                                                                                                                     "textClassName":  "text-white"
+                                                                                                                                 },
+                                                                                                                                 {
+                                                                                                                                     "title":  "Sales Representative",
+                                                                                                                                     "text":  "Driven, persuasive, and built to close deals.",
+                                                                                                                                     "className":  "border-[#d7a33f]/35 bg-[#12574d]/95 text-white",
+                                                                                                                                     "titleClassName":  "text-primary",
+                                                                                                                                     "textClassName":  "text-white"
+                                                                                                                                 },
+                                                                                                                                 {
+                                                                                                                                     "title":  "Virtual Assistant",
+                                                                                                                                     "text":  "Organized, reliable, and always one step ahead.",
+                                                                                                                                     "className":  "border-[#d7a33f]/35 bg-[#12574d]/95 text-white",
+                                                                                                                                     "titleClassName":  "text-primary",
+                                                                                                                                     "textClassName":  "text-white"
+                                                                                                                                 }
+                                                                                                                             ]
+                                                                                                               }
+                                                                                                           ]
+                                                                                       }
+                                                                                   ]
+                                                                    }
+                                                                ]
+                                                 }
+                                    },
+                                    {
+                                        "id":  "crdle-video-story",
+                                        "type":  "blocks",
+                                        "enabled":  true,
+                                        "data":  {
+                                                     "container":  {
+                                                                       "enabled":  true,
+                                                                       "id":  "services",
+                                                                       "className":  "bg-[#e6d4b1] py-16 sm:py-20 lg:py-24"
+                                                                   },
+                                                     "innerWrapper":  {
+                                                                          "enabled":  true,
+                                                                          "className":  "mx-auto w-full max-w-[1280px] px-4 lg:px-8 space-y-0"
+                                                                      },
+                                                     "blocks":  [
+                                                                    {
+                                                                        "type":  "split",
+                                                                        "enabled":  true,
+                                                                        "ratio":  "2:1",
+                                                                        "className":  "items-center gap-8 lg:gap-14",
+                                                                        "leftBlocks":  [
+                                                                                           {
+                                                                                               "type":  "video",
+                                                                                               "enabled":  true,
+                                                                                               "href":  "https://www.youtube.com/embed/ahbKJ6KXx4M",
+                                                                                               "alt":  "Choose Africa video",
+                                                                                               "size":  "lg",
+                                                                                               "className":  "aspect-video rounded-[2rem] border-0 shadow-none overflow-hidden"
+                                                                                           }
+                                                                                       ],
+                                                                        "rightBlocks":  [
+                                                                                            {
+                                                                                                "type":  "group",
+                                                                                                "enabled":  true,
+                                                                                                "className":  "bg-transparent p-0 space-y-6 text-center",
+                                                                                                "blocks":  [
+                                                                                                               {
+                                                                                                                   "type":  "heading",
+                                                                                                                   "enabled":  true,
+                                                                                                                   "text":  "Choose Africa",
+                                                                                                                   "level":  2,
+                                                                                                                   "align":  "center",
+                                                                                                                   "size":  "md",
+                                                                                                                   "className":  "[font-family:\u0027Open_Sans\u0027] text-[56px] font-bold leading-[1.06] tracking-[0em] capitalize text-[#0f4d45]"
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "heading",
+                                                                                                                   "enabled":  true,
+                                                                                                                   "text":  "The CRDLE Story",
+                                                                                                                   "level":  3,
+                                                                                                                   "align":  "center",
+                                                                                                                   "size":  "md",
+                                                                                                                   "className":  "[font-family:\u0027Open_Sans\u0027] text-[56px] font-bold italic leading-[1.06] tracking-[0em] capitalize text-primary"
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "paragraph",
+                                                                                                                   "enabled":  true,
+                                                                                                                   "text":  "A glimpse into our journey, our people, and why businesses worldwide are choosing Africa",
+                                                                                                                   "align":  "center",
+                                                                                                                   "size":  "md",
+                                                                                                                   "className":  "mx-auto max-w-[760px] text-[28px] leading-[1.22] tracking-[0em] text-[#121212]"
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "buttonRow",
+                                                                                                                   "enabled":  true,
+                                                                                                                   "align":  "center",
+                                                                                                                   "buttons":  [
+                                                                                                                                   {
+                                                                                                                                       "text":  "Discover More",
+                                                                                                                                       "href":  "/about",
+                                                                                                                                       "variant":  "primary",
+                                                                                                                                       "className":  "rounded-full bg-primary px-10 py-4 text-[24px] leading-none font-semibold tracking-wide text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                                                                                                                                   }
+                                                                                                                               ]
+                                                                                                               }
+                                                                                                           ]
+                                                                                            }
+                                                                                        ]
+                                                                    }
+                                                                ]
+                                                 }
+                                    },
+                                    {
+                                        "id":  "crdle-white-checks",
+                                        "type":  "blocks",
+                                        "enabled":  true,
+                                        "data":  {
+                                                     "container":  {
+                                                                       "enabled":  true,
+                                                                       "className":  "bg-[#dfe5e5] py-20 sm:py-24 lg:py-28"
+                                                                   },
+                                                     "innerWrapper":  {
+                                                                          "enabled":  true,
+                                                                          "className":  "mx-auto w-full max-w-[1280px] px-4 lg:px-8"
+                                                                      },
+                                                     "blocks":  [
+                                                                    {
+                                                                        "type":  "split",
+                                                                        "enabled":  true,
+                                                                        "ratio":  "2:1",
+                                                                        "className":  "items-start gap-10 lg:gap-16",
+                                                                        "leftBlocks":  [
+                                                                                           {
+                                                                                               "type":  "heading",
+                                                                                               "enabled":  true,
+                                                                                               "text":  "Growing Teams Choose CRDLE",
+                                                                                               "level":  2,
+                                                                                               "align":  "left",
+                                                                                               "size":  "lg",
+                                                                                               "className":  "max-w-[860px] [font-family:\u0027Open_Sans\u0027] text-[56px] font-bold leading-[1.08] tracking-[0.01em] capitalize text-black"
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "paragraph",
+                                                                                               "enabled":  true,
+                                                                                               "text":  "CRDLE hires don\u0027t feel outsourced. They work your hours, join your meetings, and fit in like any in-house member of your team.",
+                                                                                               "align":  "left",
+                                                                                               "size":  "lg",
+                                                                                               "className":  "max-w-[920px] text-[24px] leading-[1.28] tracking-[0.03em] text-black/95"
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "group",
+                                                                                               "enabled":  true,
+                                                                                               "className":  "space-y-2.5",
+                                                                                               "blocks":  [
+                                                                                                              {
+                                                                                                                  "type":  "linkList",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "className":  "flex items-center",
+                                                                                                                  "links":  [
+                                                                                                                                {
+                                                                                                                                    "text":  "African Talent Advantage",
+                                                                                                                                    "href":  "#",
+                                                                                                                                    "icon":  "CircleCheck",
+                                                                                                                                    "className":  "pointer-events-none inline-flex items-center gap-4 [font-family:\u0027Open_Sans\u0027] text-[26px] font-bold leading-[1.1] tracking-[0.04em] text-black",
+                                                                                                                                    "iconClassName":  "inline-flex h-14 w-14 shrink-0 text-primary"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "paragraph",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "Skilled, overlooked talent. Pre-vetted professionals with strong communication and clear accents.",
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "pl-[70px] max-w-[920px] text-[19px] leading-[1.3] tracking-[0.02em] text-black/95"
+                                                                                                              }
+                                                                                                          ]
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "group",
+                                                                                               "enabled":  true,
+                                                                                               "className":  "space-y-2.5",
+                                                                                               "blocks":  [
+                                                                                                              {
+                                                                                                                  "type":  "linkList",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "className":  "flex items-center",
+                                                                                                                  "links":  [
+                                                                                                                                {
+                                                                                                                                    "text":  "Fast, Low-Risk Hiring",
+                                                                                                                                    "href":  "#",
+                                                                                                                                    "icon":  "CircleCheck",
+                                                                                                                                    "className":  "pointer-events-none inline-flex items-center gap-4 [font-family:\u0027Open_Sans\u0027] text-[26px] font-bold leading-[1.1] tracking-[0.04em] text-black",
+                                                                                                                                    "iconClassName":  "inline-flex h-14 w-14 shrink-0 text-primary"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "paragraph",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "From discovery call to onboarding in under 7 days plus dedicated account management for a smooth start.",
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "pl-[70px] max-w-[920px] text-[19px] leading-[1.3] tracking-[0.02em] text-black/95"
+                                                                                                              }
+                                                                                                          ]
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "group",
+                                                                                               "enabled":  true,
+                                                                                               "className":  "space-y-2.5",
+                                                                                               "blocks":  [
+                                                                                                              {
+                                                                                                                  "type":  "linkList",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "className":  "flex items-center",
+                                                                                                                  "links":  [
+                                                                                                                                {
+                                                                                                                                    "text":  "Seamless Integration",
+                                                                                                                                    "href":  "#",
+                                                                                                                                    "icon":  "CircleCheck",
+                                                                                                                                    "className":  "pointer-events-none inline-flex items-center gap-4 [font-family:\u0027Open_Sans\u0027] text-[26px] font-bold leading-[1.1] tracking-[0.04em] text-black",
+                                                                                                                                    "iconClassName":  "inline-flex h-14 w-14 shrink-0 text-primary"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "paragraph",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "Your hires work your hours, join your meetings, and use your tools just like in-house teammates.",
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "pl-[70px] max-w-[920px] text-[19px] leading-[1.3] tracking-[0.02em] text-black/95"
+                                                                                                              }
+                                                                                                          ]
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "group",
+                                                                                               "enabled":  true,
+                                                                                               "className":  "space-y-2.5",
+                                                                                               "blocks":  [
+                                                                                                              {
+                                                                                                                  "type":  "linkList",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "className":  "flex items-center",
+                                                                                                                  "links":  [
+                                                                                                                                {
+                                                                                                                                    "text":  "Award-Winning, Impact-Driven",
+                                                                                                                                    "href":  "#",
+                                                                                                                                    "icon":  "CircleCheck",
+                                                                                                                                    "className":  "pointer-events-none inline-flex items-center gap-4 [font-family:\u0027Open_Sans\u0027] text-[26px] font-bold leading-[1.1] tracking-[0.04em] text-black",
+                                                                                                                                    "iconClassName":  "inline-flex h-14 w-14 shrink-0 text-primary"
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "paragraph",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "Twice recognized for outsourcing impact. We create meaningful jobs and 70% of our hires are women.",
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "lg",
+                                                                                                                  "className":  "pl-[70px] max-w-[920px] text-[19px] leading-[1.3] tracking-[0.02em] text-black/95"
+                                                                                                              }
+                                                                                                          ]
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "buttonRow",
+                                                                                               "enabled":  true,
+                                                                                               "align":  "left",
+                                                                                               "buttons":  [
+                                                                                                               {
+                                                                                                                   "text":  "Book A Call",
+                                                                                                                   "href":  "#cta",
+                                                                                                                   "variant":  "primary",
+                                                                                                                   "className":  "ml-[70px] mt-3 rounded-full bg-primary px-12 py-4 text-[22px] leading-none font-semibold tracking-[0.08em] text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                                                                                                               }
+                                                                                                           ]
+                                                                                           }
+                                                                                       ],
+                                                                        "rightBlocks":  [
+                                                                                            {
+                                                                                                "type":  "image",
+                                                                                                "enabled":  true,
+                                                                                                "src":  "https://static.showit.co/400/T6IBppeWab8GDaj_B8iRUw/113236/image00031.jpeg",
+                                                                                                "alt":  "CRDLE team member",
+                                                                                                "size":  "lg",
+                                                                                                "className":  "aspect-[4/5] rounded-[2rem] border-0 shadow-none object-cover"
+                                                                                            }
+                                                                                        ]
+                                                                    }
+                                                                ]
+                                                 }
+                                    },
+                                    {
+                                        "id":  "crdle-support-grid",
+                                        "type":  "blocks",
+                                        "enabled":  true,
+                                        "data":  {
+                                                     "container":  {
+                                                                       "enabled":  true,
+                                                                       "id":  "work",
+                                                                       "className":  "bg-[#12584e] py-16 sm:py-20 lg:py-24 text-white"
+                                                                   },
+                                                     "innerWrapper":  {
+                                                                          "enabled":  true,
+                                                                          "className":  "mx-auto w-full max-w-[1280px] px-4 lg:px-8 space-y-8"
+                                                                      },
+                                                     "blocks":  [
+                                                                    {
+                                                                        "type":  "heading",
+                                                                        "enabled":  true,
+                                                                        "text":  "Build Your Support Team Today",
+                                                                        "level":  2,
+                                                                        "align":  "center",
+                                                                        "size":  "lg",
+                                                                        "className":  "mx-auto max-w-6xl [font-family:\u0027Open_Sans\u0027] text-[60px] font-bold leading-[1.08] tracking-[0em] capitalize text-white"
+                                                                    },
+                                                                    {
+                                                                        "type":  "paragraph",
+                                                                        "enabled":  true,
+                                                                        "text":  "Four roles. Endless possibilities. Cutting-edge companies trust CRDLE to be their hiring partner for top-tier offshore talent.",
+                                                                        "align":  "center",
+                                                                        "size":  "lg",
+                                                                        "className":  "mx-auto max-w-5xl text-[24px] leading-[1.28] tracking-[0.04em] text-white/95"
+                                                                    },
+                                                                    {
+                                                                        "type":  "split",
+                                                                        "enabled":  true,
+                                                                        "ratio":  "1:2",
+                                                                        "className":  "items-stretch gap-5 lg:gap-7",
+                                                                        "leftBlocks":  [
+                                                                                           {
+                                                                                               "type":  "image",
+                                                                                               "enabled":  true,
+                                                                                               "src":  "https://static.showit.co/400/T6IBppeWab8GDaj_B8iRUw/113236/image00031.jpeg",
+                                                                                               "alt":  "CRDLE team",
+                                                                                               "size":  "sm",
+                                                                                               "className":  "h-full min-h-[640px] max-w-[360px] lg:max-w-[380px] rounded-[2rem] border-0 object-cover shadow-none"
+                                                                                           }
+                                                                                       ],
+                                                                        "rightBlocks":  [
+                                                                                            {
+                                                                                                "type":  "group",
+                                                                                                "enabled":  true,
+                                                                                                "className":  "w-full overflow-hidden rounded-[2rem] border border-[#2f766e]",
+                                                                                                "blocks":  [
+                                                                                                               {
+                                                                                                                   "type":  "cards",
+                                                                                                                   "enabled":  true,
+                                                                                                                   "size":  "lg",
+                                                                                                                   "className":  "w-full gap-0 sm:grid-cols-2 lg:grid-cols-2",
+                                                                                                                   "items":  [
+                                                                                                                                 {
+                                                                                                                                     "icon":  "Laptop",
+                                                                                                                                     "title":  "Sales Reps",
+                                                                                                                                     "text":  "Turn prospects into revenue. Our reps cold call, set appointments, and generate leads trained to handle objections and deliver quality meetings.",
+                                                                                                                                     "href":  "#cta",
+                                                                                                                                     "linkText":  "Learn More",
+                                                                                                                                     "className":  "rounded-none border-0 border-b border-r border-[#2f766e] bg-[#147969] text-white shadow-none hover:translate-y-0 hover:shadow-none",
+                                                                                                                                     "iconClassName":  "mb-3 inline-flex text-primary h-11 w-11",
+                                                                                                                                     "titleClassName":  "text-white text-[24px] tracking-[0.06em]",
+                                                                                                                                     "textClassName":  "text-white/95 text-[21px] leading-[1.35]"
+                                                                                                                                 },
+                                                                                                                                 {
+                                                                                                                                     "icon":  "MessageSquare",
+                                                                                                                                     "title":  "Marketing Assistants",
+                                                                                                                                     "text":  "Boost your reach. From podcast booking and LinkedIn outreach to video editing, our assistants grow your brand and audience.",
+                                                                                                                                     "href":  "#cta",
+                                                                                                                                     "linkText":  "Learn More",
+                                                                                                                                     "className":  "rounded-none border-0 border-b border-[#2f766e] bg-[#185f56] text-white shadow-none hover:translate-y-0 hover:shadow-none",
+                                                                                                                                     "iconClassName":  "mb-3 inline-flex text-primary h-11 w-11",
+                                                                                                                                     "titleClassName":  "text-white text-[24px] tracking-[0.06em]",
+                                                                                                                                     "textClassName":  "text-white/95 text-[21px] leading-[1.35]"
+                                                                                                                                 },
+                                                                                                                                 {
+                                                                                                                                     "icon":  "PenSquare",
+                                                                                                                                     "title":  "Virtual Assistants",
+                                                                                                                                     "text":  "Buy back your time. Our VAs manage inboxes, calendars, payroll, and admin tasks so you can focus on high-value work.",
+                                                                                                                                     "href":  "#cta",
+                                                                                                                                     "linkText":  "Learn More",
+                                                                                                                                     "className":  "rounded-none border-0 border-r border-[#2f766e] bg-[#185f56] text-white shadow-none hover:translate-y-0 hover:shadow-none",
+                                                                                                                                     "iconClassName":  "mb-3 inline-flex text-primary h-11 w-11",
+                                                                                                                                     "titleClassName":  "text-white text-[24px] tracking-[0.06em]",
+                                                                                                                                     "textClassName":  "text-white/95 text-[21px] leading-[1.35]"
+                                                                                                                                 },
+                                                                                                                                 {
+                                                                                                                                     "icon":  "Headset",
+                                                                                                                                     "title":  "Customer Service Reps",
+                                                                                                                                     "text":  "From frontline support to client success, our reps handle inquiries and client relationships professionally, representing your brand across every channel.",
+                                                                                                                                     "href":  "#cta",
+                                                                                                                                     "linkText":  "Learn More",
+                                                                                                                                     "className":  "rounded-none border-0 bg-[#147969] text-white shadow-none hover:translate-y-0 hover:shadow-none",
+                                                                                                                                     "iconClassName":  "mb-3 inline-flex text-primary h-11 w-11",
+                                                                                                                                     "titleClassName":  "text-white text-[24px] tracking-[0.06em]",
+                                                                                                                                     "textClassName":  "text-white/95 text-[21px] leading-[1.35]"
+                                                                                                                                 }
+                                                                                                                             ]
+                                                                                                               }
+                                                                                                           ]
+                                                                                            }
+                                                                                        ]
+                                                                    }
+                                                                ]
+                                                 }
+                                    },
+                                    {
+                                        "id":  "crdle-method-ebook",
+                                        "type":  "blocks",
+                                        "enabled":  true,
+                                        "data":  {
+                                                     "container":  {
+                                                                       "enabled":  true,
+                                                                       "className":  "bg-[#dfe5e5] py-16 sm:py-20 lg:py-24"
+                                                                   },
+                                                     "innerWrapper":  {
+                                                                          "enabled":  true,
+                                                                          "className":  "mx-auto w-full max-w-[1280px] px-4 lg:px-8"
+                                                                      },
+                                                     "blocks":  [
+                                                                    {
+                                                                        "type":  "split",
+                                                                        "enabled":  true,
+                                                                        "ratio":  "2:1",
+                                                                        "className":  "items-center gap-10 lg:gap-16",
+                                                                        "leftBlocks":  [
+                                                                                           {
+                                                                                               "type":  "heading",
+                                                                                               "enabled":  true,
+                                                                                               "text":  "THE CRDLE METHOD(TM)",
+                                                                                               "level":  2,
+                                                                                               "align":  "left",
+                                                                                               "size":  "lg",
+                                                                                               "className":  "[font-family:\u0027Open_Sans\u0027] text-[58px] font-bold leading-[1.05] tracking-[0.02em] uppercase text-black"
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "heading",
+                                                                                               "enabled":  true,
+                                                                                               "text":  "How To Build Your Offshore Dream Team In 7 Days Or Less",
+                                                                                               "level":  3,
+                                                                                               "align":  "left",
+                                                                                               "size":  "lg",
+                                                                                               "className":  "max-w-[820px] text-[56px] leading-[1.16] tracking-[0.01em] text-black"
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "paragraph",
+                                                                                               "enabled":  true,
+                                                                                               "text":  "Stop wasting months on trial-and-error hiring. Inside this free ebook, you\u0027ll discover the exact framework CRDLE uses to find, vet, and onboard world-class offshore talent fast. Whether you need one superstar or an entire team, you\u0027ll learn how to hire with confidence, cut costs, and scale without the headaches.",
+                                                                                               "align":  "left",
+                                                                                               "size":  "lg",
+                                                                                               "className":  "max-w-[900px] text-[21px] leading-[1.45] tracking-[0.02em] text-black/95"
+                                                                                           },
+                                                                                           {
+                                                                                               "type":  "buttonRow",
+                                                                                               "enabled":  true,
+                                                                                               "align":  "left",
+                                                                                               "buttons":  [
+                                                                                                               {
+                                                                                                                   "text":  "Get Your Free Ebook",
+                                                                                                                   "href":  "#cta",
+                                                                                                                   "variant":  "primary",
+                                                                                                                   "className":  "rounded-full bg-primary px-12 py-4 text-[22px] leading-none font-semibold tracking-[0.08em] text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                                                                                                               }
+                                                                                                           ]
+                                                                                           }
+                                                                                       ],
+                                                                        "rightBlocks":  [
+                                                                                            {
+                                                                                                "type":  "image",
+                                                                                                "enabled":  true,
+                                                                                                "src":  "https://static.showit.co/800/T6IBppeWab8GDaj_B8iRUw/113236/image00031.jpeg",
+                                                                                                "alt":  "The CRDLE Method ebook cover",
+                                                                                                "size":  "lg",
+                                                                                                "className":  "mx-auto max-w-[460px] rounded-none border-0 bg-transparent shadow-none"
+                                                                                            }
+                                                                                        ]
+                                                                    }
+                                                                ]
+                                                 }
+                                    },
+                                    {
+                                        "id":  "crdle-footer",
+                                        "type":  "blocks",
+                                        "enabled":  true,
+                                        "data":  {
+                                                     "container":  {
+                                                                       "enabled":  true,
+                                                                       "id":  "cta",
+                                                                       "className":  "bg-[#12584e] py-12 sm:py-14 lg:py-16 text-white"
+                                                                   },
+                                                     "innerWrapper":  {
+                                                                          "enabled":  true,
+                                                                          "className":  "mx-auto w-full max-w-[1280px] px-4 lg:px-8 space-y-7"
+                                                                      },
+                                                     "blocks":  [
+                                                                    {
+                                                                        "type":  "group",
+                                                                        "enabled":  true,
+                                                                        "className":  "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 xl:gap-10 !space-y-0",
+                                                                        "blocks":  [
+                                                                                       {
+                                                                                           "type":  "group",
+                                                                                           "enabled":  true,
+                                                                                           "className":  "space-y-4",
+                                                                                           "blocks":  [
+                                                                                                          {
+                                                                                                              "type":  "image",
+                                                                                                              "enabled":  true,
+                                                                                                              "src":  "https://static.showit.co/400/X6vIKCSkwNVnhRvrETQYGA/113236/crdle-logo-white-orange.png",
+                                                                                                              "alt":  "CRDLE",
+                                                                                                              "size":  "sm",
+                                                                                                              "className":  "aspect-auto h-14 w-[200px] rounded-none border-0 bg-transparent"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "paragraph",
+                                                                                                              "enabled":  true,
+                                                                                                              "text":  "CRDLE connects U.S. businesses with Africa\u0027s top talent delivering fast hiring, clear communication, and offshore talent that feels truly in-house.",
+                                                                                                              "align":  "left",
+                                                                                                              "size":  "md",
+                                                                                                              "className":  "max-w-[340px] text-[16px] leading-[1.45] tracking-[0.01em] text-white"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "linkList",
+                                                                                                              "enabled":  true,
+                                                                                                              "className":  "flex items-center gap-3 pt-2",
+                                                                                                              "links":  [
+                                                                                                                            {
+                                                                                                                                "text":  "",
+                                                                                                                                "href":  "https://linkedin.com",
+                                                                                                                                "icon":  "Linkedin",
+                                                                                                                                "className":  "inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground",
+                                                                                                                                "iconClassName":  "h-5 w-5"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "text":  "",
+                                                                                                                                "href":  "https://youtube.com",
+                                                                                                                                "icon":  "Youtube",
+                                                                                                                                "className":  "inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground",
+                                                                                                                                "iconClassName":  "h-5 w-5"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "text":  "",
+                                                                                                                                "href":  "https://instagram.com",
+                                                                                                                                "icon":  "Instagram",
+                                                                                                                                "className":  "inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground",
+                                                                                                                                "iconClassName":  "h-5 w-5"
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                          }
+                                                                                                      ]
+                                                                                       },
+                                                                                       {
+                                                                                           "type":  "group",
+                                                                                           "enabled":  true,
+                                                                                           "className":  "space-y-3",
+                                                                                           "blocks":  [
+                                                                                                          {
+                                                                                                              "type":  "paragraph",
+                                                                                                              "enabled":  true,
+                                                                                                              "text":  "Navigate",
+                                                                                                              "align":  "left",
+                                                                                                              "size":  "sm",
+                                                                                                              "className":  "[font-family:\u0027Open_Sans\u0027] text-[20px] font-semibold tracking-[0.06em] text-primary"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "linkList",
+                                                                                                              "enabled":  true,
+                                                                                                              "className":  "flex flex-col items-start gap-1.5",
+                                                                                                              "links":  [
+                                                                                                                            {
+                                                                                                                                "text":  "About",
+                                                                                                                                "href":  "/about",
+                                                                                                                                "className":  "[font-family:\u0027Open_Sans\u0027] text-[18px] leading-[1.35] tracking-[0.04em] text-white hover:text-white/80"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "text":  "Services",
+                                                                                                                                "href":  "#services",
+                                                                                                                                "className":  "[font-family:\u0027Open_Sans\u0027] text-[18px] leading-[1.35] tracking-[0.04em] text-white hover:text-white/80"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "text":  "Contact",
+                                                                                                                                "href":  "#cta",
+                                                                                                                                "className":  "[font-family:\u0027Open_Sans\u0027] text-[18px] leading-[1.35] tracking-[0.04em] text-white hover:text-white/80"
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                          }
+                                                                                                      ]
+                                                                                       },
+                                                                                       {
+                                                                                           "type":  "group",
+                                                                                           "enabled":  true,
+                                                                                           "className":  "space-y-3",
+                                                                                           "blocks":  [
+                                                                                                          {
+                                                                                                              "type":  "paragraph",
+                                                                                                              "enabled":  true,
+                                                                                                              "text":  "Our Location",
+                                                                                                              "align":  "left",
+                                                                                                              "size":  "sm",
+                                                                                                              "className":  "[font-family:\u0027Open_Sans\u0027] text-[20px] font-semibold tracking-[0.06em] text-primary"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "paragraph",
+                                                                                                              "enabled":  true,
+                                                                                                              "text":  "HQ: Pittsburgh, PA",
+                                                                                                              "align":  "left",
+                                                                                                              "size":  "md",
+                                                                                                              "className":  "text-[16px] leading-[1.4] tracking-[0.01em] text-white"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "paragraph",
+                                                                                                              "enabled":  true,
+                                                                                                              "text":  "Resources",
+                                                                                                              "align":  "left",
+                                                                                                              "size":  "sm",
+                                                                                                              "className":  "pt-1 [font-family:\u0027Open_Sans\u0027] text-[20px] font-semibold tracking-[0.06em] text-primary"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "linkList",
+                                                                                                              "enabled":  true,
+                                                                                                              "className":  "flex flex-col items-start gap-1.5",
+                                                                                                              "links":  [
+                                                                                                                            {
+                                                                                                                                "text":  "Refer a Friend",
+                                                                                                                                "href":  "#",
+                                                                                                                                "className":  "[font-family:\u0027Open_Sans\u0027] text-[18px] leading-[1.35] tracking-[0.04em] text-white hover:text-white/80"
+                                                                                                                            },
+                                                                                                                            {
+                                                                                                                                "text":  "White Label",
+                                                                                                                                "href":  "#",
+                                                                                                                                "className":  "[font-family:\u0027Open_Sans\u0027] text-[18px] leading-[1.35] tracking-[0.04em] text-white hover:text-white/80"
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                          }
+                                                                                                      ]
+                                                                                       },
+                                                                                       {
+                                                                                           "type":  "group",
+                                                                                           "enabled":  true,
+                                                                                           "className":  "space-y-4",
+                                                                                           "blocks":  [
+                                                                                                          {
+                                                                                                              "type":  "paragraph",
+                                                                                                              "enabled":  true,
+                                                                                                              "text":  "Let\u0027s Talk",
+                                                                                                              "align":  "left",
+                                                                                                              "size":  "sm",
+                                                                                                              "className":  "[font-family:\u0027Open_Sans\u0027] text-[20px] font-semibold tracking-[0.06em] text-primary"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "paragraph",
+                                                                                                              "enabled":  true,
+                                                                                                              "text":  "Whether you need one role or a full team, we\u0027ll connect you with vetted talent that integrates seamlessly.",
+                                                                                                              "align":  "left",
+                                                                                                              "size":  "md",
+                                                                                                              "className":  "max-w-[340px] text-[16px] leading-[1.45] tracking-[0.01em] text-white"
+                                                                                                          },
+                                                                                                          {
+                                                                                                              "type":  "buttonRow",
+                                                                                                              "enabled":  true,
+                                                                                                              "align":  "left",
+                                                                                                              "buttons":  [
+                                                                                                                              {
+                                                                                                                                  "text":  "Book A Call",
+                                                                                                                                  "href":  "#cta",
+                                                                                                                                  "variant":  "primary",
+                                                                                                                                  "className":  "rounded-full bg-primary px-9 py-3 text-[20px] leading-none font-semibold tracking-[0.07em] text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                                                                                                                              }
+                                                                                                                          ]
+                                                                                                          }
+                                                                                                      ]
+                                                                                       }
+                                                                                   ]
+                                                                    },
+                                                                    {
+                                                                        "type":  "group",
+                                                                        "enabled":  true,
+                                                                        "className":  "border-t border-primary/70 pt-5 !space-y-0",
+                                                                        "blocks":  [
+                                                                                       {
+                                                                                           "type":  "split",
+                                                                                           "enabled":  true,
+                                                                                           "ratio":  "1:1",
+                                                                                           "className":  "items-center gap-4",
+                                                                                           "leftBlocks":  [
+                                                                                                              {
+                                                                                                                  "type":  "paragraph",
+                                                                                                                  "enabled":  true,
+                                                                                                                  "text":  "Copyright 2025 CRDLE, LLC. All Rights Reserved.",
+                                                                                                                  "align":  "left",
+                                                                                                                  "size":  "md",
+                                                                                                                  "className":  "text-[13px] leading-[1.3] tracking-[0.03em] text-white/95"
+                                                                                                              }
+                                                                                                          ],
+                                                                                           "rightBlocks":  [
+                                                                                                               {
+                                                                                                                   "type":  "linkList",
+                                                                                                                   "enabled":  true,
+                                                                                                                   "className":  "flex items-center justify-start lg:justify-end gap-5",
+                                                                                                                   "links":  [
+                                                                                                                                 {
+                                                                                                                                     "text":  "Terms \u0026 Conditions",
+                                                                                                                                     "href":  "#",
+                                                                                                                                     "className":  "text-[13px] leading-[1.3] tracking-[0.03em] text-white/95 hover:text-white"
+                                                                                                                                 },
+                                                                                                                                 {
+                                                                                                                                     "text":  "Privacy Policy",
+                                                                                                                                     "href":  "#",
+                                                                                                                                     "className":  "text-[13px] leading-[1.3] tracking-[0.03em] text-white/95 hover:text-white"
+                                                                                                                                 }
+                                                                                                                             ]
+                                                                                                               }
+                                                                                                           ]
+                                                                                       }
+                                                                                   ]
+                                                                    }
+                                                                ]
+                                                 }
+                                    }
+                                ]
+               },
+    "sections":  {
+                     "dynamicPage":  {
+                                         "container":  {
+                                                           "className":  "bg-background"
+                                                       },
+                                         "innerWrapper":  {
+                                                              "className":  "container mx-auto px-6 py-16 lg:px-8 lg:py-24"
+                                                          },
+                                         "contentWrapper":  {
+                                                                "className":  "mx-auto max-w-4xl text-center"
+                                                            }
+                                     }
+                 }
+}

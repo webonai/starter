@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import * as LucideIcons from 'lucide-react';
 import { editable } from '@/lib/editable';
+import { cn } from '@/lib/utils';
 
 type LinkItem = {
   text?: string;
@@ -10,6 +12,11 @@ type LinkItem = {
   className?: string;
   icon?: string;
   iconClassName?: string;
+  submenu?: Array<{
+    text?: string;
+    href?: string;
+    className?: string;
+  }>;
 };
 
 type BlockItem = {
@@ -18,6 +25,7 @@ type BlockItem = {
     | 'heading'
     | 'paragraph'
     | 'image'
+    | 'video'
     | 'imageGrid'
     | 'buttonRow'
     | 'cards'
@@ -39,6 +47,7 @@ type BlockItem = {
   level?: 1 | 2 | 3;
   src?: string;
   alt?: string;
+  poster?: string;
   size?: 'sm' | 'md' | 'lg';
   align?: 'left' | 'center';
   id?: string;
@@ -50,7 +59,9 @@ type BlockItem = {
     captionClassName?: string;
     href?: string;
     title?: string;
+    titleClassName?: string;
     text?: string;
+    textClassName?: string;
     icon?: string;
     iconClassName?: string;
     meta?: string;
@@ -115,8 +126,8 @@ type BlockItem = {
 };
 
 type BlocksData = {
-  container?: any;
-  innerWrapper?: any;
+  container?: Record<string, unknown>;
+  innerWrapper?: Record<string, unknown>;
   blocks?: BlockItem[];
 };
 
@@ -136,6 +147,35 @@ function alignWrapperClass(align?: BlockItem['align']) {
 
 function isSvgMarkup(value?: string) {
   return Boolean(value && value.trim().startsWith('<svg'));
+}
+
+function toLucideComponentName(iconName?: string) {
+  if (!iconName) return '';
+  return iconName
+    .trim()
+    .replace(/([a-z])([A-Z])/g, '$1-$2')
+    .split(/[\s_-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join('');
+}
+
+function renderIcon(icon?: string, className?: string) {
+  if (!icon) return null;
+
+  if (isSvgMarkup(icon)) {
+    return <span className={className || 'inline-flex h-5 w-5 shrink-0'} aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />;
+  }
+
+  const normalizedName = toLucideComponentName(icon);
+  const iconMap = LucideIcons as Record<string, React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>>;
+  const LucideIcon = iconMap[normalizedName] || iconMap[normalizedName.toLowerCase()] || Object.entries(iconMap).find(([name]) => name.toLowerCase() === normalizedName.toLowerCase())?.[1];
+
+  if (LucideIcon) {
+    return <LucideIcon className={className || 'h-5 w-5'} aria-hidden="true" />;
+  }
+
+  return <span className={className || 'inline-flex'} aria-hidden="true">{icon}</span>;
 }
 
 function renderBlocks(blocks: BlockItem[], pathPrefix: string) {
@@ -192,6 +232,43 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
           )}
         >
           <Image src={block.src} alt={block.alt || 'Section image'} fill className="object-cover" />
+        </div>
+      </div>
+    );
+  }
+
+  if (block.type === 'video' && (block.src || block.href)) {
+    const isYoutube = Boolean(block.href && (block.href.includes('youtube.com') || block.href.includes('youtu.be')));
+    return (
+      <div key={key} className={`mx-auto ${maxWidthClass(block.size || 'lg')}`}>
+        <div
+          {...editable(
+            block,
+            blockPath,
+            'video',
+            'relative w-full aspect-video overflow-hidden rounded-xl border border-border bg-black/80 shadow-lg'
+          )}
+        >
+          {isYoutube ? (
+            <iframe
+              src={block.href}
+              title={block.alt || 'Video player'}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          ) : (
+            <video
+              className="h-full w-full object-cover"
+              controls
+              playsInline
+              preload="metadata"
+              poster={block.poster}
+            >
+              {block.src ? <source src={block.src} /> : null}
+              Your browser does not support the video tag.
+            </video>
+          )}
         </div>
       </div>
     );
@@ -273,22 +350,63 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
 
   if (block.type === 'cards' && block.items && block.items.length > 0) {
     const isParallelogram = block.variant === 'parallelogram';
+    const isProfileStack = block.variant === 'profileStack';
     return (
       <div key={key} className={`mx-auto ${maxWidthClass(block.size || 'lg')}`}>
-        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${isParallelogram ? 'gap-8' : 'gap-6'}`}>
-          {block.items.map((item, itemIndex) => isParallelogram ? (
+        <div className={cn(
+          isProfileStack
+            ? 'flex flex-col gap-8'
+            : `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${isParallelogram ? 'gap-8' : 'gap-6'}`,
+          block.className
+        )}>
+          {block.items.map((item, itemIndex) => isProfileStack ? (
             <article
               key={itemIndex}
-              className="group relative border border-white/20 bg-transparent [transform:skewX(-10deg)] transition-all duration-300 hover:border-white/50 hover:bg-white/5"
+              className={cn(
+                "rounded-[2rem] border border-white/20 bg-[#12574d]/90 p-5 text-white shadow-2xl backdrop-blur-sm transition-all duration-300",
+                item.className
+              )}
+            >
+                <div className="flex items-start gap-4">
+                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-primary bg-primary">
+                  {item.avatarSrc ? (
+                    <img
+                      src={item.avatarSrc}
+                      alt={item.avatarAlt || item.title || 'Profile'}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="h-full w-full" />
+                  )}
+                </div>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    {item.title ? <h3 className="text-3xl font-bold leading-tight text-primary">{item.title}</h3> : null}
+                    {item.text ? <p className="text-xl leading-snug text-white">{item.text}</p> : null}
+                  </div>
+                </div>
+              {item.meta ? (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {item.meta.split('|').map((chip, chipIdx) => (
+                    <span
+                      key={chipIdx}
+                      className="inline-flex rounded-full border border-primary/40 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary"
+                    >
+                      {chip.trim()}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </article>
+          ) : isParallelogram ? (
+            <article
+              key={itemIndex}
+              className={cn(
+                "group relative border border-white/20 bg-transparent [transform:skewX(-10deg)] transition-all duration-300 hover:border-white/50 hover:bg-white/5",
+                item.className
+              )}
             >
               <div className="[transform:skewX(10deg)] p-6 sm:p-8 space-y-3">
-                {item.icon ? (
-                  isSvgMarkup(item.icon) ? (
-                    <div className={item.iconClassName || "mb-3 inline-flex"} dangerouslySetInnerHTML={{ __html: item.icon }} />
-                  ) : (
-                    <div className={item.iconClassName || "mb-3 text-2xl"}>{item.icon}</div>
-                  )
-                ) : null}
+                {item.icon ? <div className={item.iconClassName || "mb-3 inline-flex"}>{renderIcon(item.icon)}</div> : null}
                 {item.title ? <h3 className="text-lg font-semibold">{item.title}</h3> : null}
                 {item.text ? <p className="mt-2 text-sm leading-relaxed opacity-70">{item.text}</p> : null}
                 {item.href ? (
@@ -302,22 +420,20 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
           ) : (
             <article
               key={itemIndex}
-              className="group relative rounded-xl border border-border bg-card p-6 sm:p-8 shadow-sm transition-all duration-200 hover:shadow-md hover:border-primary/50"
+              className={cn(
+                "group relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 p-6 sm:p-8 shadow-sm ring-1 ring-transparent transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:ring-primary/20",
+                item.className
+              )}
             >
-              {item.icon ? (
-                isSvgMarkup(item.icon) ? (
-                  <div className={item.iconClassName || "mb-3 inline-flex items-center gap-1"} dangerouslySetInnerHTML={{ __html: item.icon }} />
-                ) : (
-                  <div className={item.iconClassName || "mb-3 text-lg"}>{item.icon}</div>
-                )
-              ) : null}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary/[0.08] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              {item.icon ? <div className={item.iconClassName || "mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/60 bg-background/80 text-primary shadow-sm transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"}>{renderIcon(item.icon, 'h-5 w-5')}</div> : null}
               {item.src ? (
-                <div className="mb-4 relative aspect-[16/10] overflow-hidden rounded-md border border-border bg-muted">
-                  <Image src={item.src} alt={item.alt || item.title || 'Card image'} fill className="object-cover" />
+                <div className="mb-5 relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
+                  <Image src={item.src} alt={item.alt || item.title || 'Card image'} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
                 </div>
               ) : null}
-              {item.title ? <h3 className="text-xl font-semibold text-card-foreground">{item.title}</h3> : null}
-              {item.text ? <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p> : null}
+              {item.title ? <h3 className={cn("text-xl font-semibold leading-tight text-card-foreground", item.titleClassName)}>{item.title}</h3> : null}
+              {item.text ? <p className={cn("mt-3 text-sm leading-relaxed text-muted-foreground", item.textClassName)}>{item.text}</p> : null}
               {item.avatarSrc || item.meta ? (
                 <div className="mt-4 flex items-center gap-3">
                   {item.avatarSrc ? (
@@ -331,7 +447,7 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
                 </div>
               ) : null}
               {item.href ? (
-                <Link href={item.href} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline transition-colors">
+                <Link href={item.href} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-all duration-300 hover:gap-2">
                   {item.linkText || 'Learn more'}
                   <svg className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                 </Link>
@@ -420,11 +536,42 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
           ) : null}
         </Link>
 
-        <div className="hidden lg:flex items-center justify-center gap-6">
+      <div className="hidden lg:flex items-center justify-center gap-6">
           {block.links?.map((link, linkIndex) => (
-            <Link key={linkIndex} href={link.href || '#'} className={link.className || 'text-sm font-medium text-foreground/70 hover:text-foreground transition-colors'}>
-              {link.text}
-            </Link>
+            link.submenu && link.submenu.length > 0 ? (
+              <div key={linkIndex} className="group relative">
+                <Link
+                  href={link.href || '#'}
+                  className={cn('inline-flex items-center gap-2', link.className || 'text-sm font-medium text-foreground/70 hover:text-foreground transition-colors')}
+                >
+                  <span>{link.text}</span>
+                  <svg className="h-4 w-4 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </Link>
+                <div className="pointer-events-none invisible absolute left-0 top-full z-50 mt-3 min-w-[18rem] rounded-2xl border border-white/25 bg-[#0f4d45]/95 p-3 opacity-0 shadow-2xl transition-all duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                  <div className="space-y-1">
+                    {link.submenu.map((subLink, subIndex) => (
+                      <Link
+                        key={subIndex}
+                        href={subLink.href || '#'}
+                        className={subLink.className || 'block rounded-lg px-3 py-2 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white'}
+                      >
+                        {subLink.text}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+                <Link
+                  key={linkIndex}
+                  href={link.href || '#'}
+                  className={cn('inline-flex items-center', link.className || 'text-sm font-medium text-foreground/70 hover:text-foreground transition-colors')}
+                >
+                  {link.text}
+                </Link>
+            )
           ))}
         </div>
 
@@ -446,6 +593,10 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
   }
 
   if (block.type === 'heroOverlay' && block.src) {
+    const heroContentInnerClass =
+      block.variant === 'fullWidth'
+        ? 'w-full space-y-5'
+        : 'max-w-2xl space-y-5';
     return (
       <div
         key={key}
@@ -474,7 +625,7 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
         ) : null}
 
         <div className={block.contentClassName || 'relative z-20 container mx-auto min-h-screen px-6 lg:px-10 flex items-end pb-16 sm:pb-20'}>
-          <div className="max-w-2xl space-y-5">{block.blocks ? renderBlocks(block.blocks, `${blockPath}.blocks`) : null}</div>
+          <div className={heroContentInnerClass}>{block.blocks ? renderBlocks(block.blocks, `${blockPath}.blocks`) : null}</div>
         </div>
       </div>
     );
@@ -516,17 +667,7 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
           <Link key={linkIndex} href={link.href || '#'} className={link.className || 'text-sm text-current/90 hover:text-current transition-colors'}>
             <span className="inline-flex items-center gap-2">
               {link.icon ? (
-                isSvgMarkup(link.icon) ? (
-                  <span
-                    className={link.iconClassName || 'inline-flex h-4 w-4 shrink-0'}
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: link.icon }}
-                  />
-                ) : (
-                  <span className={link.iconClassName || 'inline-flex'} aria-hidden="true">
-                    {link.icon}
-                  </span>
-                )
+                <span className={link.iconClassName || 'inline-flex h-4 w-4 shrink-0'}>{renderIcon(link.icon, 'h-4 w-4')}</span>
               ) : null}
               <span>{link.text}</span>
             </span>
@@ -547,8 +688,9 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
             rel="noopener noreferrer"
             className="inline-flex h-5 w-5 text-muted-foreground hover:text-foreground transition-colors duration-200"
             aria-label={item.title || 'Social'}
-            dangerouslySetInnerHTML={{ __html: item.icon || '' }}
-          />
+          >
+            {renderIcon(item.icon, 'h-5 w-5')}
+          </a>
         ))}
       </div>
     );
@@ -562,15 +704,7 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
           {block.statItems.map((stat, idx) => (
             <div key={idx} className="inline-flex items-center gap-2 text-sm">
               {stat.icon ? (
-                isSvgMarkup(stat.icon) ? (
-                  <span
-                    className="inline-flex h-4 w-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: stat.icon }}
-                  />
-                ) : (
-                  <span>{stat.icon}</span>
-                )
+                <span className="inline-flex h-4 w-4 shrink-0 text-primary">{renderIcon(stat.icon, 'h-4 w-4')}</span>
               ) : null}
               {stat.value ? <span className="font-semibold text-foreground">{stat.value}</span> : null}
               {stat.label ? <span className="text-muted-foreground">{stat.label}</span> : null}

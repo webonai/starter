@@ -18,7 +18,28 @@ declare module 'react' {
 const DEFAULT_CONFIG = defaultConfigFile as unknown as SiteConfig;
 const DEFAULT_TEMPLATE_KEY = 'default';
 const TEMPLATE_QUERY_PARAM = 'template';
+const CONFIG_QUERY_PARAM = 'config';
 const TEMPLATE_STORAGE_KEY = 'webonai_template';
+const CONFIG_STORAGE_KEY = 'webonai_config_override';
+const LOG_PREFIX = '[WEBONAI_CONFIG]';
+
+function isDebugEnabled(): boolean {
+  if (typeof window === 'undefined') {
+    return process.env.NEXT_PUBLIC_WEBONAI_DEBUG === '1';
+  }
+
+  const queryDebug = new URLSearchParams(window.location.search).get('debugConfig');
+  return process.env.NEXT_PUBLIC_WEBONAI_DEBUG === '1' || queryDebug === '1';
+}
+
+function logConfig(event: string, details?: unknown) {
+  if (!isDebugEnabled()) return;
+  if (details === undefined) {
+    console.info(`${LOG_PREFIX} ${event}`);
+    return;
+  }
+  console.info(`${LOG_PREFIX} ${event}`, details);
+}
 
 function sanitizeTemplateKey(value?: string | null): string | null {
   if (!value) return null;
@@ -28,19 +49,33 @@ function sanitizeTemplateKey(value?: string | null): string | null {
 
 function getRequestedTemplateKey(): string {
   if (typeof window === 'undefined') {
-    return sanitizeTemplateKey(process.env.NEXT_PUBLIC_SITE_TEMPLATE || process.env.NEXT_PUBLIC_SITE_CONFIG) || DEFAULT_TEMPLATE_KEY;
+    const envTemplate = process.env.NEXT_PUBLIC_SITE_TEMPLATE || process.env.NEXT_PUBLIC_SITE_CONFIG;
+    return sanitizeTemplateKey(envTemplate) || DEFAULT_TEMPLATE_KEY;
   }
 
-  const queryValue = new URLSearchParams(window.location.search).get(TEMPLATE_QUERY_PARAM);
+  const params = new URLSearchParams(window.location.search);
+  const queryValue = params.get(TEMPLATE_QUERY_PARAM);
   const storageValue = window.localStorage.getItem(TEMPLATE_STORAGE_KEY);
   const envValue = process.env.NEXT_PUBLIC_SITE_TEMPLATE || process.env.NEXT_PUBLIC_SITE_CONFIG;
+  const windowValue = sanitizeTemplateKey((window as any).__WEBONAI_TEMPLATE_KEY);
 
-  return (
+  const templateKey = (
     sanitizeTemplateKey(queryValue) ||
     sanitizeTemplateKey(storageValue) ||
+    windowValue ||
     sanitizeTemplateKey(envValue) ||
     DEFAULT_TEMPLATE_KEY
   );
+
+  logConfig('template-key-resolved', {
+    templateKey,
+    fromQuery: sanitizeTemplateKey(queryValue),
+    fromStorage: sanitizeTemplateKey(storageValue),
+    fromWindow: windowValue,
+    fromEnv: sanitizeTemplateKey(envValue),
+  });
+
+  return templateKey;
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -89,17 +124,92 @@ function withInitialPosts(config: SiteConfig, initialPosts?: any[]): SiteConfig 
 }
 
 async function loadTemplateConfig(templateKey: string): Promise<SiteConfig> {
-  if (templateKey === DEFAULT_TEMPLATE_KEY) return DEFAULT_CONFIG;
-
-  try {
-    const response = await fetch(`/templates/${templateKey}.json`, { cache: 'no-store' });
-    if (!response.ok) return DEFAULT_CONFIG;
-
-    const override = (await response.json()) as Record<string, unknown>;
-    return deepMerge(DEFAULT_CONFIG, override);
-  } catch {
+  if (templateKey === DEFAULT_TEMPLATE_KEY) {
+    logConfig('template-load-skip-default', { templateKey });
     return DEFAULT_CONFIG;
   }
+
+  try {
+    logConfig('template-load-start', { templateKey, path: `/templates/${templateKey}.json` });
+    const response = await fetch(`/templates/${templateKey}.json`, { cache: 'no-store' });
+    if (!response.ok) {
+      logConfig('template-load-fallback-default', { templateKey, status: response.status });
+      return DEFAULT_CONFIG;
+    }
+
+    const override = (await response.json()) as Record<string, unknown>;
+    logConfig('template-load-success', { templateKey });
+    return deepMerge(DEFAULT_CONFIG, override);
+  } catch (error) {
+    logConfig('template-load-error-fallback-default', {
+      templateKey,
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return DEFAULT_CONFIG;
+  }
+}
+
+function parseConfigJson(raw: string): Record<string, unknown> | null {
+  try {
+    const parsed = JSON.parse(raw);
+    return isObject(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function decodeBase64Config(value: string): string | null {
+  try {
+    if (typeof window === 'undefined') {
+      return Buffer.from(value, 'base64').toString('utf8');
+    }
+    return atob(value);
+  } catch {
+    return null;
+  }
+}
+
+function getRuntimeConfigOverride(): Record<string, unknown> | null {
+  if (typeof window === 'undefined') {
+    const envJson = process.env.NEXT_PUBLIC_SITE_CONFIG_JSON;
+    if (envJson) return parseConfigJson(envJson);
+
+    const envB64 = process.env.NEXT_PUBLIC_SITE_CONFIG_B64;
+    if (envB64) {
+      const decoded = decodeBase64Config(envB64);
+      if (decoded) return parseConfigJson(decoded);
+    }
+
+    return null;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const queryConfig = params.get(CONFIG_QUERY_PARAM);
+  if (queryConfig) {
+    const decoded = decodeBase64Config(queryConfig) || queryConfig;
+    const parsed = parseConfigJson(decoded);
+    if (parsed) {
+      logConfig('config-override-from-query', { key: CONFIG_QUERY_PARAM });
+      return parsed;
+    }
+  }
+
+  const storageConfig = window.localStorage.getItem(CONFIG_STORAGE_KEY);
+  if (storageConfig) {
+    const parsed = parseConfigJson(storageConfig);
+    if (parsed) {
+      logConfig('config-override-from-storage', { key: CONFIG_STORAGE_KEY });
+      return parsed;
+    }
+  }
+
+  const windowOverride = (window as any).__WEBONAI_CONFIG_OVERRIDE;
+  if (isObject(windowOverride)) {
+    logConfig('config-override-from-window', {});
+    return windowOverride;
+  }
+
+  return null;
 }
 
 const initialConfig: SiteConfig = DEFAULT_CONFIG;
@@ -116,8 +226,16 @@ export function ConfigProvider({ children, initialPosts }: { children: React.Rea
     const run = async () => {
       const templateKey = getRequestedTemplateKey();
       const loadedConfig = await loadTemplateConfig(templateKey);
+      const runtimeOverride = getRuntimeConfigOverride();
+      const finalConfig = runtimeOverride ? deepMerge(loadedConfig, runtimeOverride) : loadedConfig;
+
+      logConfig('config-apply', {
+        templateKey,
+        hasRuntimeOverride: !!runtimeOverride,
+      });
+
       if (!cancelled) {
-        setConfig(withInitialPosts(loadedConfig, initialPosts));
+        setConfig(withInitialPosts(finalConfig, initialPosts));
       }
     };
 
@@ -131,11 +249,17 @@ export function ConfigProvider({ children, initialPosts }: { children: React.Rea
     const handler = (event: MessageEvent) => {
       // Config update
       if (event.data?.type === CONFIG_MESSAGE_TYPE && event.data?.payload && Object.keys(event.data.payload).length > 0) {
+        logConfig('config-update-message', {
+          source: 'postMessage',
+          type: event.data?.type,
+          keys: Object.keys(event.data.payload || {}).slice(0, 10),
+        });
         setConfig(event.data.payload as SiteConfig);
       }
       
       // Edit mode toggle from visual editor
       if (event.data?.type === SET_MODE_MESSAGE_TYPE) {
+        logConfig('edit-mode-message', { mode: event.data.mode });
         setIsEditMode(event.data.mode === 'edit');
       }
     };

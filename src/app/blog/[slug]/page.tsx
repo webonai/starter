@@ -11,7 +11,7 @@ import Header from '../../components/sections/Header';
 import Footer from '../../components/sections/Footer';
 import { FooterProps, HeaderProps } from '../../components/sections/types';
 import { editable } from '@/lib/editable';
-import config from '../../../data/config.json';
+import config from '../../../data/SaaS-starter.json';
 import ReactMarkdown from 'react-markdown';
 import { ArrowLeft, Calendar, User, Tag, Clock } from 'lucide-react';
 

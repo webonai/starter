@@ -409,6 +409,111 @@
         }
       },
       {
+        "id": "aether-blog",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "blog",
+            "className": "relative bg-background py-20 sm:py-24 lg:py-28"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-8 space-y-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "2:1",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Journal",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Notes from the studio",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "font-heading text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Process notes, case studies, and things we learned shipping recent projects.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "max-w-xl text-base leading-8 text-muted-foreground"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "buttonRow",
+                  "enabled": true,
+                  "align": "left",
+                  "buttons": [
+                    {
+                      "text": "View all posts",
+                      "href": "/blog",
+                      "variant": "secondary",
+                      "className": "rounded-xl border-2 border-border bg-background/70 px-6 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:bg-accent/20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "postGrid",
+              "enabled": true,
+              "size": "lg",
+              "postItems": [
+                {
+                  "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=80",
+                  "alt": "Blog post cover",
+                  "category": "Process",
+                  "date": "Jan 12, 2026",
+                  "title": "How we scope a new engagement",
+                  "excerpt": "A look at the discovery process we run before any design work begins.",
+                  "author": "Aether Studio",
+                  "href": "/blog/how-we-scope-a-new-engagement",
+                  "readMore": "Read article"
+                },
+                {
+                  "image": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1600&q=80",
+                  "alt": "Design systems cover",
+                  "category": "Design",
+                  "date": "Jan 08, 2026",
+                  "title": "Building design systems that survive contact with real teams",
+                  "excerpt": "Lessons from rolling out component libraries across cross-functional teams.",
+                  "author": "Aether Studio",
+                  "href": "/blog/design-systems-that-survive",
+                  "readMore": "Read article"
+                },
+                {
+                  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
+                  "alt": "Engineering handoff cover",
+                  "category": "Engineering",
+                  "date": "Jan 02, 2026",
+                  "title": "What a good design-to-engineering handoff looks like",
+                  "excerpt": "The handful of artifacts that make or break a smooth build phase.",
+                  "author": "Aether Studio",
+                  "href": "/blog/good-design-to-engineering-handoff",
+                  "readMore": "Read article"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
         "id": "aether-cta",
         "type": "blocks",
         "enabled": true,

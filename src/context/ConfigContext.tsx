@@ -107,11 +107,50 @@ function deepMerge<T>(base: T, override: unknown): T {
   return result as T;
 }
 
+function postToPostGridItem(post: any): Record<string, unknown> {
+  return {
+    image: post.image,
+    alt: post.title,
+    category: post.category,
+    date: post.date,
+    title: post.title,
+    excerpt: post.excerpt,
+    author: typeof post.author === 'string' ? post.author : post.author?.name,
+    href: post.href,
+    readMore: 'Read article',
+  };
+}
+
+/** Recursively replaces any postGrid block's postItems with real posts (including nested group/split/heroOverlay blocks). */
+function injectPostsIntoBlocks(blocks: any[], initialPosts: any[]): any[] {
+  return blocks.map((block) => {
+    if (!block || typeof block !== 'object') return block;
+    if (block.type === 'postGrid') {
+      return { ...block, postItems: initialPosts.map(postToPostGridItem) };
+    }
+    const next = { ...block };
+    if (Array.isArray(block.blocks)) next.blocks = injectPostsIntoBlocks(block.blocks, initialPosts);
+    if (Array.isArray(block.leftBlocks)) next.leftBlocks = injectPostsIntoBlocks(block.leftBlocks, initialPosts);
+    if (Array.isArray(block.rightBlocks)) next.rightBlocks = injectPostsIntoBlocks(block.rightBlocks, initialPosts);
+    return next;
+  });
+}
+
+/**
+ * Real blog posts (from content/posts/posts.json, read at build time in
+ * layout.tsx) always win over whatever's baked into the config — both for
+ * the legacy flat `sections.blog.posts` shape (old Blog.tsx component) and
+ * for any `postGrid` block inside the composed `layout.sections[].data.blocks`
+ * schema every current template except one actually uses. Without the
+ * second half of this, a postGrid block's `postItems` are permanently
+ * whatever static demo content the template/AI wrote — never the site's
+ * actual posts.
+ */
 function withInitialPosts(config: SiteConfig, initialPosts?: any[]): SiteConfig {
   if (!initialPosts || initialPosts.length === 0) return config;
 
   const blogSection = config?.sections?.blog ?? {};
-  return {
+  let next: SiteConfig = {
     ...config,
     sections: {
       ...config.sections,
@@ -121,6 +160,18 @@ function withInitialPosts(config: SiteConfig, initialPosts?: any[]): SiteConfig 
       },
     },
   };
+
+  const layout = (next as any)?.layout;
+  if (layout && Array.isArray(layout.sections)) {
+    const sections = layout.sections.map((section: any) => {
+      const blocks = section?.data?.blocks;
+      if (!Array.isArray(blocks)) return section;
+      return { ...section, data: { ...section.data, blocks: injectPostsIntoBlocks(blocks, initialPosts) } };
+    });
+    next = { ...next, layout: { ...layout, sections } } as SiteConfig;
+  }
+
+  return next;
 }
 
 async function loadTemplateConfig(templateKey: string): Promise<SiteConfig> {

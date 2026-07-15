@@ -68,6 +68,7 @@ type BlockItem = {
     linkText?: string;
     avatarSrc?: string;
     avatarAlt?: string;
+    className?: string;
   }>;
   buttons?: Array<{
     text?: string;
@@ -359,12 +360,16 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
             : `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${isParallelogram ? 'gap-8' : 'gap-6'}`,
           block.className
         )}>
-          {block.items.map((item, itemIndex) => isProfileStack ? (
+          {block.items.map((item, itemIndex) => {
+            const itemPath = `${blockPath}.items.${itemIndex}`;
+            return isProfileStack ? (
             <article
               key={itemIndex}
-              className={cn(
-                "rounded-[2rem] border border-white/20 bg-[#12574d]/90 p-5 text-white shadow-2xl backdrop-blur-sm transition-all duration-300",
-                item.className
+              {...editable(
+                { className: item.className },
+                itemPath,
+                'container',
+                "rounded-[2rem] border border-white/20 bg-[#12574d]/90 p-5 text-white shadow-2xl backdrop-blur-sm transition-all duration-300"
               )}
             >
                 <div className="flex items-start gap-4">
@@ -380,12 +385,12 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
                   )}
                 </div>
                   <div className="min-w-0 flex-1 space-y-2">
-                    {item.title ? <h3 className="text-3xl font-bold leading-tight text-primary">{item.title}</h3> : null}
-                    {item.text ? <p className="text-xl leading-snug text-white">{item.text}</p> : null}
+                    {item.title ? <h3 {...editable({ className: undefined }, `${itemPath}.title`, 'headline', "text-3xl font-bold leading-tight text-primary")}>{item.title}</h3> : null}
+                    {item.text ? <p {...editable({ className: undefined }, `${itemPath}.text`, 'text', "text-xl leading-snug text-white")}>{item.text}</p> : null}
                   </div>
                 </div>
               {item.meta ? (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2" data-path={`${itemPath}.meta`} data-type="text">
                   {item.meta.split('|').map((chip, chipIdx) => (
                     <span
                       key={chipIdx}
@@ -400,17 +405,26 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
           ) : isParallelogram ? (
             <article
               key={itemIndex}
-              className={cn(
-                "group relative border border-white/20 bg-transparent [transform:skewX(-10deg)] transition-all duration-300 hover:border-white/50 hover:bg-white/5",
-                item.className
+              {...editable(
+                { className: item.className },
+                itemPath,
+                'container',
+                "group relative border border-white/20 bg-transparent [transform:skewX(-10deg)] transition-all duration-300 hover:border-white/50 hover:bg-white/5"
               )}
             >
               <div className="[transform:skewX(10deg)] p-6 sm:p-8 space-y-3">
                 {item.icon ? <div className={item.iconClassName || "mb-3 inline-flex"}>{renderIcon(item.icon)}</div> : null}
-                {item.title ? <h3 className="text-lg font-semibold">{item.title}</h3> : null}
-                {item.text ? <p className="mt-2 text-sm leading-relaxed opacity-70">{item.text}</p> : null}
+                {item.title ? <h3 {...editable({ className: undefined }, `${itemPath}.title`, 'headline', "text-lg font-semibold")}>{item.title}</h3> : null}
+                {item.text ? <p {...editable({ className: undefined }, `${itemPath}.text`, 'text', "mt-2 text-sm leading-relaxed opacity-70")}>{item.text}</p> : null}
                 {item.href ? (
-                  <Link href={item.href} className="mt-4 inline-flex items-center gap-1 text-sm font-medium opacity-75 hover:opacity-100 transition-opacity">
+                  <Link
+                    {...editable(
+                      { text: item.linkText || 'Learn more', href: item.href },
+                      `${itemPath}.link`,
+                      'button',
+                      "mt-4 inline-flex items-center gap-1 text-sm font-medium opacity-75 hover:opacity-100 transition-opacity"
+                    )}
+                  >
                     {item.linkText || 'Learn more'}
                     <svg className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                   </Link>
@@ -420,20 +434,29 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
           ) : (
             <article
               key={itemIndex}
-              className={cn(
-                "group relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 p-6 sm:p-8 shadow-sm ring-1 ring-transparent transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:ring-primary/20",
-                item.className
+              {...editable(
+                { className: item.className },
+                itemPath,
+                'container',
+                "group relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 p-6 sm:p-8 shadow-sm ring-1 ring-transparent transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-xl hover:ring-primary/20"
               )}
             >
               <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary/[0.08] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               {item.icon ? <div className={item.iconClassName || "mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/60 bg-background/80 text-primary shadow-sm transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"}>{renderIcon(item.icon, 'h-5 w-5')}</div> : null}
               {item.src ? (
-                <div className="mb-5 relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
+                <div
+                  {...editable(
+                    { className: undefined },
+                    `${itemPath}.image`,
+                    'image',
+                    "mb-5 relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted"
+                  )}
+                >
                   <Image src={item.src} alt={item.alt || item.title || 'Card image'} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
                 </div>
               ) : null}
-              {item.title ? <h3 className={cn("text-xl font-semibold leading-tight text-card-foreground", item.titleClassName)}>{item.title}</h3> : null}
-              {item.text ? <p className={cn("mt-3 text-sm leading-relaxed text-muted-foreground", item.textClassName)}>{item.text}</p> : null}
+              {item.title ? <h3 {...editable({ className: item.titleClassName }, `${itemPath}.title`, 'headline', "text-xl font-semibold leading-tight text-card-foreground")}>{item.title}</h3> : null}
+              {item.text ? <p {...editable({ className: item.textClassName }, `${itemPath}.text`, 'text', "mt-3 text-sm leading-relaxed text-muted-foreground")}>{item.text}</p> : null}
               {item.avatarSrc || item.meta ? (
                 <div className="mt-4 flex items-center gap-3">
                   {item.avatarSrc ? (
@@ -443,17 +466,25 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
                       className="h-8 w-8 rounded-full border border-border object-cover"
                     />
                   ) : null}
-                  {item.meta ? <p className="text-xs text-muted-foreground">{item.meta}</p> : null}
+                  {item.meta ? <p {...editable({ className: undefined }, `${itemPath}.meta`, 'text', "text-xs text-muted-foreground")}>{item.meta}</p> : null}
                 </div>
               ) : null}
               {item.href ? (
-                <Link href={item.href} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-all duration-300 hover:gap-2">
+                <Link
+                  {...editable(
+                    { text: item.linkText || 'Learn more', href: item.href },
+                    `${itemPath}.link`,
+                    'button',
+                    "mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-all duration-300 hover:gap-2"
+                  )}
+                >
                   {item.linkText || 'Learn more'}
                   <svg className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                 </Link>
               ) : null}
             </article>
-          ))}
+          );
+          })}
         </div>
       </div>
     );
@@ -701,15 +732,18 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
     return (
       <div key={key} className={`${alignWrapperClass(block.align)} ${maxWidthClass(block.size || 'lg')} ${alignClass(block.align)}`}>
         <div className={`flex flex-wrap items-center gap-x-8 gap-y-3 ${justifyClass}`}>
-          {block.statItems.map((stat, idx) => (
+          {block.statItems.map((stat, idx) => {
+            const statPath = `${blockPath}.statItems.${idx}`;
+            return (
             <div key={idx} className="inline-flex items-center gap-2 text-sm">
               {stat.icon ? (
                 <span className="inline-flex h-4 w-4 shrink-0 text-primary">{renderIcon(stat.icon, 'h-4 w-4')}</span>
               ) : null}
-              {stat.value ? <span className="font-semibold text-foreground">{stat.value}</span> : null}
-              {stat.label ? <span className="text-muted-foreground">{stat.label}</span> : null}
+              {stat.value ? <span {...editable({ className: undefined }, `${statPath}.value`, 'text', "font-semibold text-foreground")}>{stat.value}</span> : null}
+              {stat.label ? <span {...editable({ className: undefined }, `${statPath}.label`, 'text', "text-muted-foreground")}>{stat.label}</span> : null}
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     );
@@ -719,10 +753,12 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
     return (
       <div key={key} className={`mx-auto ${maxWidthClass(block.size || 'lg')}`}>
         <div className="space-y-3">
-          {block.faqItems.map((item, idx) => (
+          {block.faqItems.map((item, idx) => {
+            const faqPath = `${blockPath}.faqItems.${idx}`;
+            return (
             <details key={idx} className="group rounded-xl border border-border bg-card px-6 py-4 transition-all duration-200 hover:border-primary/30 hover:shadow-sm">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                <span>{item.q}</span>
+                <span {...editable({ className: undefined }, `${faqPath}.q`, 'text', '')}>{item.q}</span>
                 <span
                   className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all duration-300 ease-in-out group-open:rotate-180 group-open:bg-primary/10 group-open:text-primary"
                   aria-hidden="true"
@@ -732,9 +768,10 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
                   }}
                 />
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              <p {...editable({ className: undefined }, `${faqPath}.a`, 'text', "mt-3 text-sm leading-relaxed text-muted-foreground")}>{item.a}</p>
             </details>
-          ))}
+            );
+          })}
         </div>
       </div>
     );
@@ -744,39 +781,56 @@ function renderBlock(block: BlockItem, blockPath: string, key: number | string) 
     return (
       <div key={key} className={`mx-auto ${maxWidthClass(block.size || 'lg')}`}>
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {block.postItems.map((post, idx) => (
+          {block.postItems.map((post, idx) => {
+            const postPath = `${blockPath}.postItems.${idx}`;
+            return (
             <article key={idx} className="group rounded-xl border border-border bg-card overflow-hidden shadow-sm transition-all duration-200 hover:shadow-md hover:border-primary/30">
               {post.image ? (
-                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                <div
+                  {...editable(
+                    { className: undefined },
+                    `${postPath}.image`,
+                    'image',
+                    "relative aspect-[16/10] overflow-hidden bg-muted"
+                  )}
+                >
                   <Image src={post.image} alt={post.alt || post.title || 'Post image'} fill className="object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
                 </div>
               ) : null}
               <div className="p-5">
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
                   {post.category ? (
-                    <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-primary">
+                    <span {...editable({ className: undefined }, `${postPath}.category`, 'text', "inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-primary")}>
                       {post.category}
                     </span>
                   ) : null}
-                  {post.date ? <time dateTime={post.date}>{post.date}</time> : null}
+                  {post.date ? <time dateTime={post.date} {...editable({ className: undefined }, `${postPath}.date`, 'text', '')}>{post.date}</time> : null}
                 </div>
-                {post.title ? <h3 className="mt-3 text-lg font-semibold text-foreground leading-snug">{post.title}</h3> : null}
-                {post.excerpt ? <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">{post.excerpt}</p> : null}
+                {post.title ? <h3 {...editable({ className: undefined }, `${postPath}.title`, 'headline', "mt-3 text-lg font-semibold text-foreground leading-snug")}>{post.title}</h3> : null}
+                {post.excerpt ? <p {...editable({ className: undefined }, `${postPath}.excerpt`, 'text', "mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3")}>{post.excerpt}</p> : null}
                 <div className="mt-4 flex items-center justify-between">
                   <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-                    {post.author ? <span>{post.author}</span> : null}
+                    {post.author ? <span {...editable({ className: undefined }, `${postPath}.author`, 'text', '')}>{post.author}</span> : null}
                     {post.author ? <span aria-hidden="true">|</span> : null}
                     <span>5 min read</span>
                   </div>
                   {post.href ? (
-                    <Link href={post.href} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline transition-colors">
+                    <Link
+                      {...editable(
+                        { text: post.readMore || 'Read article', href: post.href },
+                        `${postPath}.readMore`,
+                        'button',
+                        "inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline transition-colors"
+                      )}
+                    >
                       {post.readMore || 'Read article'}
                     </Link>
                   ) : null}
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     );
@@ -797,14 +851,23 @@ export default function Blocks({ data, dataPath }: { data: BlocksData; dataPath?
   return (
     <section
       data-section="blocks"
-      {...editable(data.container, `${basePath}.container`, 'section', 'relative py-20 sm:py-24 lg:py-28')}
+      {...editable(
+        data.container,
+        `${basePath}.container`,
+        'section',
+        // When container.className is provided it completely replaces the default —
+        // passing '' as defaultClass lets twMerge return data.className unmodified.
+        // This prevents responsive padding variants (sm:py-24, lg:py-28) from the
+        // default leaking through when the AI sets py-0 on the nav container.
+        data.container?.className ? '' : 'relative py-20 sm:py-24 lg:py-28'
+      )}
     >
       <div
         {...editable(
           data.innerWrapper,
           `${basePath}.innerWrapper`,
           'container',
-          'container mx-auto px-6 lg:px-8 space-y-10'
+          data.innerWrapper?.className ? '' : 'container mx-auto px-6 lg:px-8 space-y-10'
         )}
       >
         {renderBlocks(blocks, `${basePath}.blocks`)}

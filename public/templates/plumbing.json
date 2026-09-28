@@ -1,0 +1,934 @@
+{
+  "meta": {
+    "siteName": "Blue Ridge Plumbing & Drain",
+    "description": "Licensed plumbers serving Richmond, Henrico, and Chesterfield since 2001. Same-day service, 24/7 emergency response, upfront pricing."
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "light": {
+        "primary": "#1e3a5f",
+        "primaryForeground": "#f0f6ff",
+        "secondary": "#ea580c",
+        "secondaryForeground": "#fff7ed",
+        "accent": "#ea580c",
+        "accentForeground": "#ffffff",
+        "background": "#f8fafc",
+        "foreground": "#0f172a",
+        "muted": "#e2e8f0",
+        "mutedForeground": "#475569",
+        "border": "#cbd5e1",
+        "ring": "#ea580c"
+      },
+      "dark": {
+        "primary": "#93bbdc",
+        "primaryForeground": "#0f172a",
+        "secondary": "#f97316",
+        "secondaryForeground": "#0f172a",
+        "accent": "#f97316",
+        "accentForeground": "#0f172a",
+        "background": "#0f172a",
+        "foreground": "#f1f5f9",
+        "muted": "#1e293b",
+        "mutedForeground": "#94a3b8",
+        "border": "#334155",
+        "ring": "#f97316"
+      }
+    }
+  },
+  "layout": {
+    "order": [],
+    "hiddenSections": [
+      "header",
+      "hero",
+      "features",
+      "testimonials",
+      "faq",
+      "blog",
+      "cta",
+      "footer"
+    ],
+    "sections": [
+      {
+        "id": "plumbing-nav",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "fixed inset-x-0 top-0 z-50 py-0 sm:py-0 lg:py-0 bg-[#1e3a5f] border-b border-white/10 shadow-lg"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 py-0"
+          },
+          "blocks": [
+            {
+              "type": "headerBar",
+              "enabled": true,
+              "className": "h-16",
+              "brandText": "Blue Ridge Plumbing",
+              "brandHref": "#",
+              "brandTextClassName": "text-base font-bold tracking-tight text-white",
+              "links": [
+                { "text": "Services",    "href": "#plumbing-services",     "className": "text-sm font-medium text-white/80 hover:text-white transition-colors" },
+                { "text": "Why Us",      "href": "#plumbing-why",          "className": "text-sm font-medium text-white/80 hover:text-white transition-colors" },
+                { "text": "Our Work",    "href": "#plumbing-gallery",      "className": "text-sm font-medium text-white/80 hover:text-white transition-colors" },
+                { "text": "Reviews",     "href": "#plumbing-testimonials", "className": "text-sm font-medium text-white/80 hover:text-white transition-colors" },
+                { "text": "Contact",     "href": "#plumbing-contact",      "className": "text-sm font-medium text-white/80 hover:text-white transition-colors" }
+              ],
+              "ctaText": "Emergency? Call Now",
+              "ctaHref": "tel:+18045550124",
+              "ctaClassName": "rounded-sm bg-[#ea580c] px-5 py-2 text-sm font-bold text-white hover:bg-[#c2410c] transition-colors duration-200 shadow-sm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-hero",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "p-0 py-0 sm:py-0 lg:py-0"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "w-full max-w-none !px-0 space-y-0"
+          },
+          "blocks": [
+            {
+              "type": "heroOverlay",
+              "enabled": true,
+              "src": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1920&q=80",
+              "alt": "Licensed plumber installing pipes under a sink",
+              "minHeightClassName": "min-h-[90vh]",
+              "overlayClassName": "absolute inset-0 z-10 bg-gradient-to-r from-[#0f172a]/90 via-[#1e3a5f]/70 to-[#1e3a5f]/30",
+              "noteText": "Licensed · Insured · BBB Accredited",
+              "noteClassName": "pointer-events-none absolute right-6 top-24 z-20 border-t border-white/40 pt-2 text-right text-[10px] uppercase tracking-[0.22em] text-white/70 sm:right-10",
+              "leftNoteText": "Serving Greater Richmond since 2001",
+              "leftNoteClassName": "pointer-events-none absolute left-6 top-24 z-20 text-[10px] uppercase tracking-[0.22em] text-white/60 sm:left-10",
+              "contentClassName": "relative z-20 container mx-auto min-h-[90vh] px-6 lg:px-10 flex items-center",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Fast · Licensed · Trusted",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.3em] text-[#fb923c]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Richmond's Most Trusted Plumbers.",
+                  "level": 1,
+                  "align": "left",
+                  "size": "lg",
+                  "className": "text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.97] tracking-tight text-white max-w-3xl"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Same-day repairs, 24/7 emergency service, and upfront pricing — no surprises on the bill. Family-owned for 25 years.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-lg leading-8 text-white/80 max-w-xl"
+                },
+                {
+                  "type": "buttonRow",
+                  "enabled": true,
+                  "align": "left",
+                  "size": "md",
+                  "buttons": [
+                    {
+                      "text": "📞 Call (804) 555-0124",
+                      "href": "tel:+18045550124",
+                      "variant": "primary",
+                      "className": "rounded-sm bg-[#ea580c] px-8 py-4 text-base font-bold text-white hover:bg-[#c2410c] hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200"
+                    },
+                    {
+                      "text": "View Our Services",
+                      "href": "#plumbing-services",
+                      "variant": "secondary",
+                      "className": "rounded-sm border-2 border-white px-8 py-4 text-base font-semibold text-white hover:bg-white/15 hover:-translate-y-0.5 transition-all duration-200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-trust",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-white py-12 border-b border-slate-100 shadow-sm"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10"
+          },
+          "blocks": [
+            {
+              "type": "statsRow",
+              "enabled": true,
+              "align": "center",
+              "size": "lg",
+              "statItems": [
+                { "value": "25+",   "label": "years in business"     },
+                { "value": "1,400+","label": "homes & businesses served" },
+                { "value": "4.9★",  "label": "Google rating"         },
+                { "value": "60 min","label": "avg. emergency response" }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-services",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "plumbing-services",
+            "className": "bg-[#1e3a5f] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-12"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "What We Fix",
+              "align": "center",
+              "size": "sm",
+              "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#fb923c]"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "Full-Service Plumbing for Every Situation",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-4xl sm:text-5xl font-extrabold leading-tight text-white max-w-3xl mx-auto"
+            },
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "From a dripping faucet to a burst pipe at 2 AM — we handle it all. Every technician is licensed, background-checked, and arrives in a fully stocked truck.",
+              "align": "center",
+              "size": "md",
+              "className": "text-base leading-7 text-slate-300 max-w-2xl mx-auto"
+            },
+            {
+              "type": "cards",
+              "enabled": true,
+              "variant": "parallelogram",
+              "size": "lg",
+              "items": [
+                {
+                  "icon": "🚿",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Drain Cleaning",
+                  "text": "Clogged shower, sink, or sewer line? We clear it fast with hydro-jetting and snake equipment. Root intrusions handled same day.",
+                  "href": "#plumbing-contact",
+                  "linkText": "Book service"
+                },
+                {
+                  "icon": "🔥",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Water Heater Service",
+                  "text": "Installation, repair, and replacement of tank and tankless water heaters. Most installs completed in under 3 hours.",
+                  "href": "#plumbing-contact",
+                  "linkText": "Get a quote"
+                },
+                {
+                  "icon": "🔧",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Pipe Repair & Repiping",
+                  "text": "Burst pipes, pinhole leaks, and full-home repiping in copper or PEX. Minimal wall damage with our trenchless approach.",
+                  "href": "#plumbing-contact",
+                  "linkText": "Learn more"
+                },
+                {
+                  "icon": "🚨",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "24/7 Emergency Service",
+                  "text": "No extra charge for nights, weekends, or holidays. A licensed plumber picks up every call — no answering machines.",
+                  "href": "tel:+18045550124",
+                  "linkText": "Call now"
+                },
+                {
+                  "icon": "🛁",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Bathroom & Kitchen Plumbing",
+                  "text": "New fixture installs, toilet replacements, garbage disposals, and full bathroom rough-in for remodels.",
+                  "href": "#plumbing-contact",
+                  "linkText": "Book service"
+                },
+                {
+                  "icon": "💧",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Leak Detection",
+                  "text": "Slab leaks, hidden wall leaks, and underground line breaks located with non-invasive acoustic and thermal equipment.",
+                  "href": "#plumbing-contact",
+                  "linkText": "Schedule inspection"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-why",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "plumbing-why",
+            "className": "bg-[#f8fafc] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:1",
+              "className": "items-center gap-12 lg:gap-20",
+              "leftBlocks": [
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "src": "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1400&q=80",
+                  "alt": "Blue Ridge Plumbing technician in uniform ready for work",
+                  "size": "lg",
+                  "className": "relative w-full aspect-[4/5] overflow-hidden rounded-xl shadow-2xl [&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-105"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Why Homeowners Choose Us",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ea580c]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "No-Surprise Pricing. Real Plumbers. Done Right.",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-4xl sm:text-5xl font-extrabold leading-tight text-[#0f172a]"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "We know what it's like to get a bill that's double the estimate. That's why we quote upfront — before we touch a thing. Our technicians explain the work in plain English and clean up completely before they leave.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-base leading-8 text-slate-600"
+                },
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "flex-col items-start gap-y-3",
+                  "links": [
+                    { "text": "✅  Flat-rate, upfront pricing — no hidden fees",       "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "✅  All techs licensed, bonded & background-checked",    "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "✅  Same-day appointments available 7 days a week",      "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "✅  2-year warranty on all labor",                        "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "✅  Family-owned — owners answer the phone",             "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "✅  Financing available for major repairs",               "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" }
+                  ]
+                },
+                {
+                  "type": "buttonRow",
+                  "enabled": true,
+                  "align": "left",
+                  "size": "md",
+                  "buttons": [
+                    {
+                      "text": "Schedule Service Today",
+                      "href": "#plumbing-contact",
+                      "variant": "primary",
+                      "className": "rounded-sm bg-[#1e3a5f] px-7 py-3.5 text-sm font-bold text-white hover:bg-[#162d4a] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
+                    },
+                    {
+                      "text": "📞 (804) 555-0124",
+                      "href": "tel:+18045550124",
+                      "variant": "secondary",
+                      "className": "rounded-sm border-2 border-[#ea580c] px-7 py-3.5 text-sm font-bold text-[#ea580c] hover:bg-[#ea580c] hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-process",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#ea580c] py-16"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-10"
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "How It Works — Start to Finish in Hours",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-3xl sm:text-4xl font-extrabold text-white"
+            },
+            {
+              "type": "cards",
+              "enabled": true,
+              "variant": "parallelogram",
+              "size": "lg",
+              "items": [
+                {
+                  "icon": "📞",
+                  "iconClassName": "text-3xl mb-3",
+                  "title": "1 · Call or Book Online",
+                  "text": "Reach a real person in seconds — day or night. Describe the issue and we'll give you a time window, often same day.",
+                  "href": "#plumbing-contact",
+                  "linkText": null
+                },
+                {
+                  "icon": "🚛",
+                  "iconClassName": "text-3xl mb-3",
+                  "title": "2 · Technician Arrives",
+                  "text": "A uniformed, background-checked plumber arrives on time with a fully stocked truck. You'll get a text with their photo before they knock.",
+                  "href": "#plumbing-contact",
+                  "linkText": null
+                },
+                {
+                  "icon": "📋",
+                  "iconClassName": "text-3xl mb-3",
+                  "title": "3 · Upfront Quote",
+                  "text": "We diagnose the problem and hand you a flat-rate quote before starting. You approve the price — then we get to work.",
+                  "href": "#plumbing-contact",
+                  "linkText": null
+                },
+                {
+                  "icon": "✅",
+                  "iconClassName": "text-3xl mb-3",
+                  "title": "4 · Job Done Right",
+                  "text": "We repair, test, and clean up completely. Every job comes with a 2-year labor warranty and a follow-up call the next day.",
+                  "href": "#plumbing-contact",
+                  "linkText": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-gallery",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "plumbing-gallery",
+            "className": "bg-[#0f172a] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:2",
+              "className": "items-end gap-6",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Recent Projects",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#fb923c]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Our Work Speaks for Itself",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-4xl sm:text-5xl font-extrabold leading-tight text-white"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Every project is photographed before and after. From emergency repairs to full bathroom plumbing rough-ins — here's what clean, professional work looks like.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-base leading-7 text-slate-400"
+                }
+              ]
+            },
+            {
+              "type": "imageGrid",
+              "enabled": true,
+              "size": "lg",
+              "items": [
+                {
+                  "src": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Newly installed bathroom plumbing fixtures",
+                  "caption": "Bathroom Remodel · Henrico",
+                  "captionOverlay": true,
+                  "className": "[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-108"
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "New tankless water heater installation",
+                  "caption": "Tankless Water Heater · Chesterfield",
+                  "captionOverlay": true,
+                  "className": "[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-108"
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Kitchen sink and faucet installation",
+                  "caption": "Kitchen Upgrade · Richmond City",
+                  "captionOverlay": true,
+                  "className": "[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-108"
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Professional pipe repair tools and work",
+                  "caption": "Slab Leak Repair · Hanover",
+                  "captionOverlay": true,
+                  "className": "[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-108"
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Licensed plumber under sink completing installation",
+                  "caption": "Emergency Repair · Midlothian",
+                  "captionOverlay": true,
+                  "className": "[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-108"
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Clean modern bathroom after plumbing remodel",
+                  "caption": "Full Repipe · Short Pump",
+                  "captionOverlay": true,
+                  "className": "[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-108"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-testimonials",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "plumbing-testimonials",
+            "className": "bg-[#f1f5f9] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-12"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "What Homeowners Say",
+              "align": "center",
+              "size": "sm",
+              "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ea580c]"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "4.9 Stars · 380+ Google Reviews",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-4xl sm:text-5xl font-extrabold leading-tight text-[#0f172a]"
+            },
+            {
+              "type": "cards",
+              "enabled": true,
+              "variant": "parallelogram",
+              "size": "lg",
+              "items": [
+                {
+                  "icon": "⭐⭐⭐⭐⭐",
+                  "iconClassName": "text-lg mb-3 tracking-wide",
+                  "title": "\"Called at 11 PM, fixed by 1 AM\"",
+                  "text": "Burst pipe in my basement on a Sunday night. They answered immediately, quoted me upfront, and the tech was at my door in 45 minutes. Completely fixed and dry by 1 AM. Unreal service.",
+                  "href": null,
+                  "linkText": "— Karen M., Henrico"
+                },
+                {
+                  "icon": "⭐⭐⭐⭐⭐",
+                  "iconClassName": "text-lg mb-3 tracking-wide",
+                  "title": "\"Finally — no surprise bill\"",
+                  "text": "I've been burned before by plumbers who quote low and charge triple. Blue Ridge gave me a flat price, stuck to it, and even found a second issue they fixed at no extra charge. They've earned a customer for life.",
+                  "href": null,
+                  "linkText": "— David R., Chesterfield"
+                },
+                {
+                  "icon": "⭐⭐⭐⭐⭐",
+                  "iconClassName": "text-lg mb-3 tracking-wide",
+                  "title": "\"Replaced our water heater same day\"",
+                  "text": "Our 18-year-old water heater finally gave out. I called at 8 AM and had a brand new tankless unit running by 2 PM. The tech walked me through everything and the price was better than three other quotes.",
+                  "href": null,
+                  "linkText": "— Linda T., Short Pump"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-service-area",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-white py-16 border-t border-slate-100"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-6"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:2",
+              "className": "items-center gap-10",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Service Area",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ea580c]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "We Come to You — Across Greater Richmond",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-3xl sm:text-4xl font-extrabold leading-tight text-[#0f172a]"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Based in Richmond, VA — our trucks cover the entire metro area within 60 minutes. If you're in the list to the right, we're your plumber.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-sm leading-7 text-slate-500"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "flex-wrap gap-x-8 gap-y-2.5 items-start",
+                  "links": [
+                    { "text": "📍 Richmond City",         "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Henrico County",        "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Chesterfield County",   "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Hanover County",        "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Short Pump / Glen Allen","href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Midlothian",            "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Mechanicsville",        "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Colonial Heights",      "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Ashland",               "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" },
+                    { "text": "📍 Petersburg",            "href": "#", "className": "text-sm font-medium text-[#1e3a5f] pointer-events-none" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-emergency-cta",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#1e3a5f] py-20"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 text-center space-y-6"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "🚨  Emergency? We Pick Up Every Call. 24 Hours. 7 Days.",
+              "align": "center",
+              "size": "sm",
+              "className": "text-sm font-bold uppercase tracking-[0.18em] text-[#fb923c]"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "Don't Wait on a Plumbing Problem.",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white"
+            },
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "Water damage gets worse by the hour. Call now and a licensed plumber will be on their way — no voicemail, no hold music.",
+              "align": "center",
+              "size": "md",
+              "className": "text-lg leading-8 text-slate-300 max-w-xl mx-auto"
+            },
+            {
+              "type": "buttonRow",
+              "enabled": true,
+              "align": "center",
+              "size": "md",
+              "buttons": [
+                {
+                  "text": "📞  Call (804) 555-0124",
+                  "href": "tel:+18045550124",
+                  "variant": "primary",
+                  "className": "rounded-sm bg-[#ea580c] px-10 py-5 text-lg font-black text-white hover:bg-[#c2410c] hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200"
+                },
+                {
+                  "text": "Schedule Non-Emergency",
+                  "href": "#plumbing-contact",
+                  "variant": "secondary",
+                  "className": "rounded-sm border-2 border-white px-10 py-5 text-base font-semibold text-white hover:bg-white/15 hover:-translate-y-0.5 transition-all duration-200"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-contact",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "plumbing-contact",
+            "className": "bg-[#f8fafc] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:1",
+              "className": "items-start gap-12 lg:gap-20",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Get in Touch",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ea580c]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Request a Service Call",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-4xl sm:text-5xl font-extrabold leading-tight text-[#0f172a]"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Fill in the form and we'll call you back within 30 minutes during business hours. For emergencies, call us directly — we pick up 24/7.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-base leading-8 text-slate-500"
+                },
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "flex-col items-start gap-y-4 pt-2",
+                  "links": [
+                    { "text": "📞  (804) 555-0124 — 24/7 Emergency",      "href": "tel:+18045550124", "className": "text-base font-bold text-[#1e3a5f] hover:text-[#ea580c] transition-colors" },
+                    { "text": "📧  hello@blueridgeplumbing.com",             "href": "mailto:hello@blueridgeplumbing.com", "className": "text-sm font-medium text-slate-600 hover:text-[#ea580c] transition-colors" },
+                    { "text": "📍  4820 Commerce Rd, Richmond, VA 23234",   "href": "#", "className": "text-sm font-medium text-slate-600 pointer-events-none" },
+                    { "text": "🕐  Mon – Sat 7 AM – 7 PM · Sun 24/7 Emergency Only", "href": "#", "className": "text-sm text-slate-500 pointer-events-none" }
+                  ]
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "src": "https://images.unsplash.com/photo-1579218982578-d10e4a7f6a44?auto=format&fit=crop&w=1400&q=80",
+                  "alt": "Blue Ridge Plumbing service truck parked ready to deploy",
+                  "size": "md",
+                  "className": "relative w-full aspect-[4/3] overflow-hidden rounded-xl shadow-xl [&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-105"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "🏅 Licensed in Virginia  ·  BBB A+ Rated  ·  Angi Super Service Award 2024",
+                  "align": "center",
+                  "size": "sm",
+                  "className": "text-xs font-semibold text-slate-400 text-center mt-4"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "plumbing-footer",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#0f172a] py-16 text-slate-300"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "2:1:1",
+              "leftBlocks": [
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Blue Ridge Plumbing & Drain",
+                  "level": 3,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-xl font-extrabold text-white"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Family-owned and operated in Richmond, VA since 2001. Licensed, bonded, and insured. We treat every home like it's our own.",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-sm leading-7 text-slate-400 max-w-xs"
+                },
+                {
+                  "type": "formRow",
+                  "enabled": true,
+                  "inputType": "email",
+                  "inputName": "email",
+                  "inputPlaceholder": "Get plumbing tips & seasonal deals",
+                  "buttonText": "Subscribe"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Services",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.18em] text-slate-500"
+                },
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "flex-col items-start gap-y-2.5",
+                  "links": [
+                    { "text": "Drain Cleaning",      "href": "#plumbing-services", "className": "text-sm text-slate-400 hover:text-white transition-colors" },
+                    { "text": "Water Heater",         "href": "#plumbing-services", "className": "text-sm text-slate-400 hover:text-white transition-colors" },
+                    { "text": "Pipe Repair",          "href": "#plumbing-services", "className": "text-sm text-slate-400 hover:text-white transition-colors" },
+                    { "text": "Emergency Service",    "href": "tel:+18045550124",   "className": "text-sm text-[#fb923c] hover:text-white transition-colors font-semibold" },
+                    { "text": "Leak Detection",       "href": "#plumbing-services", "className": "text-sm text-slate-400 hover:text-white transition-colors" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "divider",
+              "enabled": true
+            },
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:1",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "© 2026 Blue Ridge Plumbing & Drain · All rights reserved · VA Contractor Lic. #2705167123",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs text-slate-500"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "4820 Commerce Rd, Richmond, VA 23234  ·  (804) 555-0124",
+                  "align": "right",
+                  "size": "sm",
+                  "className": "text-xs text-slate-500 text-right"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "siteName": "Atlantic Pro Plumbing",
+    "description": "Philadelphia's trusted plumbing specialists — residential & commercial. Licensed, insured, and available 24/7 for emergency service."
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "light": {
+        "primary": "#0d2137",
+        "primaryForeground": "#e8f0f8",
+        "secondary": "#ef4444",
+        "secondaryForeground": "#ffffff",
+        "accent": "#ef4444",
+        "accentForeground": "#ffffff",
+        "background": "#ffffff",
+        "foreground": "#0d2137",
+        "muted": "#f1f5f9",
+        "mutedForeground": "#475569",
+        "border": "#e2e8f0",
+        "ring": "#ef4444"
+      },
+      "dark": {
+        "primary": "#93c5fd",
+        "primaryForeground": "#0d2137",
+        "secondary": "#f87171",
+        "secondaryForeground": "#0d2137",
+        "accent": "#f87171",
+        "accentForeground": "#0d2137",
+        "background": "#0d2137",
+        "foreground": "#e8f0f8",
+        "muted": "#1e3a5f",
+        "mutedForeground": "#94a3b8",
+        "border": "#1e3a5f",
+        "ring": "#f87171"
+      }
+    }
+  },
+  "layout": {
+    "order": [],
+    "hiddenSections": [
+      "header",
+      "hero",
+      "features",
+      "testimonials",
+      "faq",
+      "blog",
+      "cta",
+      "footer"
+    ],
+    "sections": [
+      {
+        "id": "ap-nav",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "fixed inset-x-0 top-0 z-50 py-0 sm:py-0 lg:py-0 bg-white border-b border-slate-200 shadow-sm"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 py-0"
+          },
+          "blocks": [
+            {
+              "type": "headerBar",
+              "enabled": true,
+              "className": "h-16",
+              "brandText": "Atlantic Pro Plumbing",
+              "brandHref": "#",
+              "brandTextClassName": "text-base font-extrabold tracking-tight text-[#0d2137]",
+              "links": [
+                { "text": "Services",    "href": "#ap-services",     "className": "text-sm font-medium text-slate-600 hover:text-[#0d2137] transition-colors" },
+                { "text": "Why Us",      "href": "#ap-why",          "className": "text-sm font-medium text-slate-600 hover:text-[#0d2137] transition-colors" },
+                { "text": "Our Work",    "href": "#ap-gallery",      "className": "text-sm font-medium text-slate-600 hover:text-[#0d2137] transition-colors" },
+                { "text": "FAQ",         "href": "#ap-faq",          "className": "text-sm font-medium text-slate-600 hover:text-[#0d2137] transition-colors" },
+                { "text": "Contact",     "href": "#ap-contact",      "className": "text-sm font-medium text-slate-600 hover:text-[#0d2137] transition-colors" }
+              ],
+              "ctaText": "📞 (215) 555-0182",
+              "ctaHref": "tel:+12155550182",
+              "ctaClassName": "rounded bg-[#ef4444] px-5 py-2 text-sm font-bold text-white hover:bg-[#dc2626] transition-colors duration-200"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-hero",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "p-0 py-0 sm:py-0 lg:py-0"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "w-full max-w-none !px-0 space-y-0"
+          },
+          "blocks": [
+            {
+              "type": "heroOverlay",
+              "enabled": true,
+              "src": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80",
+              "alt": "Professional plumber inspecting water heater and pipes",
+              "minHeightClassName": "min-h-screen",
+              "overlayClassName": "absolute inset-0 z-10 bg-gradient-to-r from-[#0d2137]/95 via-[#0d2137]/80 to-[#0d2137]/40",
+              "noteText": "Lic. #PA-028-4417 · BBB Accredited · Angi A+ Rated",
+              "noteClassName": "pointer-events-none absolute right-6 top-24 z-20 border-t border-white/30 pt-2 text-right text-[10px] uppercase tracking-[0.2em] text-white/60 sm:right-10",
+              "contentClassName": "relative z-20 container mx-auto min-h-screen px-6 lg:px-10 flex items-center",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Philadelphia's Most Trusted Since 1997",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.32em] text-[#ef4444]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Expert Plumbing, Every Time.",
+                  "level": 1,
+                  "align": "left",
+                  "size": "lg",
+                  "className": "text-5xl sm:text-6xl lg:text-7xl font-black leading-[0.95] tracking-tight text-white max-w-2xl"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Residential and commercial plumbing across the Delaware Valley. Upfront quotes. No overtime charges. 27 years of experience on every job.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-lg leading-8 text-white/75 max-w-xl"
+                },
+                {
+                  "type": "buttonRow",
+                  "enabled": true,
+                  "align": "left",
+                  "size": "md",
+                  "buttons": [
+                    {
+                      "text": "Get a Free Quote",
+                      "href": "#ap-contact",
+                      "variant": "primary",
+                      "className": "rounded bg-[#ef4444] px-8 py-4 text-base font-bold text-white hover:bg-[#dc2626] hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200"
+                    },
+                    {
+                      "text": "📞  (215) 555-0182",
+                      "href": "tel:+12155550182",
+                      "variant": "secondary",
+                      "className": "rounded border-2 border-white px-8 py-4 text-base font-bold text-white hover:bg-white/15 hover:-translate-y-0.5 transition-all duration-200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-emergency-bar",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#ef4444] py-0 sm:py-0 lg:py-0"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-3"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "🚨  Burst pipe? Backed-up sewer? We dispatch within the hour — 24 hours a day, 7 days a week.",
+              "align": "left",
+              "size": "sm",
+              "className": "text-sm font-semibold text-white"
+            },
+            {
+              "type": "buttonRow",
+              "enabled": true,
+              "align": "left",
+              "buttons": [
+                {
+                  "text": "Call Emergency Line",
+                  "href": "tel:+12155550182",
+                  "variant": "primary",
+                  "className": "shrink-0 rounded-sm border-2 border-white px-5 py-2 text-sm font-black text-white hover:bg-white hover:text-[#ef4444] transition-all duration-200"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-trust",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#0d2137] py-12"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10"
+          },
+          "blocks": [
+            {
+              "type": "statsRow",
+              "enabled": true,
+              "align": "center",
+              "size": "lg",
+              "statItems": [
+                { "value": "27 yrs",   "label": "serving the Delaware Valley" },
+                { "value": "2,100+",   "label": "jobs completed"              },
+                { "value": "4.9 ★",    "label": "across 490+ reviews"         },
+                { "value": "< 1 hr",   "label": "emergency response time"     }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-services",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "ap-services",
+            "className": "bg-[#f8fafc] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-12"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:2",
+              "className": "items-end gap-6",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "What We Do",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ef4444]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Complete Plumbing Services",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-4xl sm:text-5xl font-black leading-tight text-[#0d2137]"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "From routine maintenance to major system overhauls, our licensed master plumbers handle every job with precision and care. Every technician arrives fully stocked — most repairs are done in a single visit.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-base leading-8 text-slate-500"
+                }
+              ]
+            },
+            {
+              "type": "cards",
+              "enabled": true,
+              "size": "lg",
+              "items": [
+                {
+                  "icon": "🚿",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Drain Cleaning & Clearing",
+                  "text": "Kitchen, bath, and main sewer line clogs cleared fast. Hydro-jetting available for stubborn blockages and root intrusions.",
+                  "href": "#ap-contact",
+                  "linkText": "Book service"
+                },
+                {
+                  "icon": "🔥",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Water Heater Specialists",
+                  "text": "Tank and tankless installations, repairs, and replacements. We stock all major brands and most installs are done same day.",
+                  "href": "#ap-contact",
+                  "linkText": "Get a quote"
+                },
+                {
+                  "icon": "🔧",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Pipe Repair & Repiping",
+                  "text": "Copper and PEX repiping, burst pipe repair, and pinhole leak patching. Minimal demolition with modern trenchless methods.",
+                  "href": "#ap-contact",
+                  "linkText": "Learn more"
+                },
+                {
+                  "icon": "💧",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Leak Detection",
+                  "text": "Non-invasive acoustic and thermal imaging to locate slab leaks, hidden wall leaks, and underground line breaks before they worsen.",
+                  "href": "#ap-contact",
+                  "linkText": "Schedule scan"
+                },
+                {
+                  "icon": "🛁",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Bathroom & Kitchen Plumbing",
+                  "text": "Full rough-in for remodels, fixture replacements, toilet installs, garbage disposal, and water line extensions.",
+                  "href": "#ap-contact",
+                  "linkText": "Book service"
+                },
+                {
+                  "icon": "🏗️",
+                  "iconClassName": "text-3xl mb-4",
+                  "title": "Commercial Plumbing",
+                  "text": "Restaurants, offices, and multi-unit buildings. Code-compliant backflow prevention, grease trap service, and commercial water heaters.",
+                  "href": "#ap-contact",
+                  "linkText": "Contact us"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-why",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "ap-why",
+            "className": "bg-[#0d2137] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:1",
+              "className": "items-center gap-12 lg:gap-20",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Why Atlantic Pro",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ef4444]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "The Standard Every Plumber Should Meet.",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-4xl sm:text-5xl font-black leading-tight text-white"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "After 27 years in the Delaware Valley, we know what matters to homeowners: arriving on time, fixing it right the first time, and not leaving a mess. That's our standard — not an upsell.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-base leading-8 text-slate-300"
+                },
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "flex-col items-start gap-y-3",
+                  "links": [
+                    { "text": "✅  Master Plumber license (PA & NJ)",              "href": "#", "className": "text-sm font-medium text-slate-200 pointer-events-none" },
+                    { "text": "✅  Flat-rate pricing before work begins",            "href": "#", "className": "text-sm font-medium text-slate-200 pointer-events-none" },
+                    { "text": "✅  No overtime charges — ever",                     "href": "#", "className": "text-sm font-medium text-slate-200 pointer-events-none" },
+                    { "text": "✅  2-year warranty on all labor",                   "href": "#", "className": "text-sm font-medium text-slate-200 pointer-events-none" },
+                    { "text": "✅  Drug-tested, background-checked technicians",    "href": "#", "className": "text-sm font-medium text-slate-200 pointer-events-none" },
+                    { "text": "✅  Text updates with tech photo before arrival",    "href": "#", "className": "text-sm font-medium text-slate-200 pointer-events-none" }
+                  ]
+                },
+                {
+                  "type": "buttonRow",
+                  "enabled": true,
+                  "align": "left",
+                  "buttons": [
+                    {
+                      "text": "Schedule Service",
+                      "href": "#ap-contact",
+                      "variant": "primary",
+                      "className": "rounded bg-[#ef4444] px-7 py-3.5 text-sm font-bold text-white hover:bg-[#dc2626] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
+                    }
+                  ]
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "src": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1400&q=80",
+                  "alt": "Atlantic Pro Plumbing technician at work under a sink",
+                  "size": "lg",
+                  "className": "relative w-full aspect-[3/4] overflow-hidden rounded-xl shadow-2xl [&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-out hover:[&>img]:scale-105"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-gallery",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "ap-gallery",
+            "className": "bg-white py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-10"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "Recent Work",
+              "align": "center",
+              "size": "sm",
+              "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ef4444]"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "Every Job, Done to Code",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-4xl sm:text-5xl font-black leading-tight text-[#0d2137]"
+            },
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "We photograph every project from start to finish — our work stands up to inspection, and we keep it that way.",
+              "align": "center",
+              "size": "md",
+              "className": "text-base leading-7 text-slate-500 max-w-2xl mx-auto"
+            },
+            {
+              "type": "imageGrid",
+              "enabled": true,
+              "size": "lg",
+              "items": [
+                {
+                  "src": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Clean new bathroom fixture installation",
+                  "caption": "Master Bath Rough-In · Bala Cynwyd",
+                  "captionOverlay": true
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Modern bathroom renovation complete",
+                  "caption": "Full Bathroom Repipe · Ardmore",
+                  "captionOverlay": true
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "New water heater installation in utility room",
+                  "caption": "Tankless Install · Haverford",
+                  "captionOverlay": true
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Professional pipe repair and replacement",
+                  "caption": "Sewer Line Repair · Cherry Hill NJ",
+                  "captionOverlay": true
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "New kitchen sink and disposal installation",
+                  "caption": "Kitchen Plumbing · Malvern",
+                  "captionOverlay": true
+                },
+                {
+                  "src": "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1200&q=80",
+                  "alt": "Atlantic Pro Plumbing technician inspecting commercial system",
+                  "caption": "Commercial Inspection · Center City Phila.",
+                  "captionOverlay": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-testimonials",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#f8fafc] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-12"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "Customer Reviews",
+              "align": "center",
+              "size": "sm",
+              "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ef4444]"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "4.9 Stars · 490+ Google Reviews",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-4xl sm:text-5xl font-black leading-tight text-[#0d2137]"
+            },
+            {
+              "type": "cards",
+              "enabled": true,
+              "size": "lg",
+              "items": [
+                {
+                  "icon": "⭐⭐⭐⭐⭐",
+                  "iconClassName": "text-base tracking-widest mb-3",
+                  "title": "\"Best plumber I've ever used\"",
+                  "text": "Atlantic Pro replaced our entire water supply line in one day. The tech explained exactly what was wrong, gave me the price before starting, and the work passed inspection first try. Highly recommend.",
+                  "href": null,
+                  "linkText": "— Michael S., Havertown, PA"
+                },
+                {
+                  "icon": "⭐⭐⭐⭐⭐",
+                  "iconClassName": "text-base tracking-widest mb-3",
+                  "title": "\"There in 45 minutes at midnight\"",
+                  "text": "Sewage backup at 11:30 PM. Called Atlantic Pro and a tech was at my door in under an hour. Fixed by 2 AM. No extra charges for the hour — exactly what they promised.",
+                  "href": null,
+                  "linkText": "— Rachel T., Cherry Hill, NJ"
+                },
+                {
+                  "icon": "⭐⭐⭐⭐⭐",
+                  "iconClassName": "text-base tracking-widest mb-3",
+                  "title": "\"Used them for our restaurant build-out\"",
+                  "text": "Hired Atlantic Pro for the full commercial plumbing on our new location. They pulled all permits, passed every inspection, and finished ahead of schedule. We'll use them for every location going forward.",
+                  "href": null,
+                  "linkText": "— James W., Old City Phila."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-faq",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "ap-faq",
+            "className": "bg-white py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-10"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "Common Questions",
+              "align": "center",
+              "size": "sm",
+              "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ef4444]"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "Questions We Hear Every Day",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-4xl sm:text-5xl font-black leading-tight text-[#0d2137]"
+            },
+            {
+              "type": "faqList",
+              "enabled": true,
+              "size": "lg",
+              "faqItems": [
+                {
+                  "q": "Do you charge extra for evening or weekend service?",
+                  "a": "No. Atlantic Pro Plumbing never charges overtime rates. Whether you call at 2 PM on a Tuesday or 2 AM on a Saturday, the rate is the same. We quote the job — not the hour."
+                },
+                {
+                  "q": "How quickly can you respond to an emergency?",
+                  "a": "For plumbing emergencies in Philadelphia and surrounding counties, our average response time is under 60 minutes. We dispatch from multiple locations across the Delaware Valley."
+                },
+                {
+                  "q": "Are you licensed to work in New Jersey as well as Pennsylvania?",
+                  "a": "Yes. We hold master plumber licenses in both Pennsylvania and New Jersey, and regularly serve customers in Burlington, Camden, and Gloucester counties NJ."
+                },
+                {
+                  "q": "What warranty do you provide on your work?",
+                  "a": "All labor is covered by a 2-year workmanship warranty. Most manufacturer parts warranties transfer directly to you — typically 1 to 10 years depending on the product."
+                },
+                {
+                  "q": "Do you provide free estimates?",
+                  "a": "We provide free phone estimates for most standard repairs. For complex jobs (repiping, slab leaks, commercial work), we schedule a no-cost diagnostic visit before quoting."
+                },
+                {
+                  "q": "Can I finance a large plumbing job?",
+                  "a": "Yes — we offer 0% financing on approved credit for jobs over $500. Ask your technician or our office team for details when booking."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-cta",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#ef4444] py-20"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 text-center space-y-6"
+          },
+          "blocks": [
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "🚨  Emergency or Routine — We Are Ready",
+              "align": "center",
+              "size": "sm",
+              "className": "text-sm font-bold uppercase tracking-[0.18em] text-white/80"
+            },
+            {
+              "type": "heading",
+              "enabled": true,
+              "text": "Call the Plumbers Philadelphia Trusts.",
+              "level": 2,
+              "align": "center",
+              "size": "md",
+              "className": "text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white"
+            },
+            {
+              "type": "paragraph",
+              "enabled": true,
+              "text": "No voicemail. No runaround. A licensed plumber answers every call, 24 hours a day.",
+              "align": "center",
+              "size": "md",
+              "className": "text-lg leading-8 text-white/80 max-w-lg mx-auto"
+            },
+            {
+              "type": "buttonRow",
+              "enabled": true,
+              "align": "center",
+              "buttons": [
+                {
+                  "text": "📞  (215) 555-0182",
+                  "href": "tel:+12155550182",
+                  "variant": "primary",
+                  "className": "rounded bg-white px-10 py-5 text-lg font-black text-[#ef4444] hover:bg-slate-100 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200"
+                },
+                {
+                  "text": "Request a Quote Online",
+                  "href": "#ap-contact",
+                  "variant": "secondary",
+                  "className": "rounded border-2 border-white px-10 py-5 text-base font-bold text-white hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-200"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-contact",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "id": "ap-contact",
+            "className": "bg-[#f8fafc] py-24"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:1",
+              "className": "items-start gap-12 lg:gap-20",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Request Service",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.28em] text-[#ef4444]"
+                },
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Get A Free Quote Today",
+                  "level": 2,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-4xl sm:text-5xl font-black leading-tight text-[#0d2137]"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Leave your email and a brief description of the issue. We'll call you back within 30 minutes during business hours (Mon–Fri 7 AM–6 PM). For emergencies, call us directly — we answer 24/7.",
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-base leading-8 text-slate-500"
+                },
+                {
+                  "type": "formRow",
+                  "enabled": true,
+                  "inputType": "email",
+                  "inputName": "email",
+                  "inputPlaceholder": "Your email — we'll call you back fast",
+                  "buttonText": "Request Quote"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "flex-col items-start gap-y-5 pt-10 lg:pt-16",
+                  "links": [
+                    { "text": "📞  (215) 555-0182 — 24/7 Emergency & Scheduling", "href": "tel:+12155550182", "className": "text-base font-bold text-[#0d2137] hover:text-[#ef4444] transition-colors" },
+                    { "text": "📧  service@atlanticproplumbing.com",                 "href": "mailto:service@atlanticproplumbing.com", "className": "text-sm font-medium text-slate-600 hover:text-[#ef4444] transition-colors" },
+                    { "text": "📍  1812 Walnut St Suite 300, Philadelphia, PA 19103","href": "#", "className": "text-sm font-medium text-slate-600 pointer-events-none" },
+                    { "text": "🕐  Mon–Fri 7 AM–6 PM · Sat 8 AM–2 PM · 24/7 Emergency", "href": "#", "className": "text-sm text-slate-500 pointer-events-none" }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Serving: Philadelphia · Montgomery Co · Delaware Co · Chester Co · Bucks Co · Camden NJ · Burlington NJ",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs leading-6 text-slate-400 border-t border-slate-200 pt-5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ap-footer",
+        "type": "blocks",
+        "enabled": true,
+        "data": {
+          "container": {
+            "enabled": true,
+            "className": "bg-[#0d2137] py-16 text-slate-300"
+          },
+          "innerWrapper": {
+            "enabled": true,
+            "className": "container mx-auto px-6 lg:px-10 space-y-10"
+          },
+          "blocks": [
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "2:1",
+              "leftBlocks": [
+                {
+                  "type": "heading",
+                  "enabled": true,
+                  "text": "Atlantic Pro Plumbing",
+                  "level": 3,
+                  "align": "left",
+                  "size": "md",
+                  "className": "text-xl font-black text-white"
+                },
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Master-licensed plumbers serving the greater Philadelphia metro since 1997. PA Lic. #PA-028-4417 · NJ Lic. #13VH09823400",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-sm leading-7 text-slate-400 max-w-sm"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "Quick Links",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs font-bold uppercase tracking-[0.18em] text-slate-500"
+                },
+                {
+                  "type": "linkList",
+                  "enabled": true,
+                  "className": "flex-col items-start gap-y-2.5",
+                  "links": [
+                    { "text": "Services",       "href": "#ap-services",     "className": "text-sm text-slate-400 hover:text-white transition-colors" },
+                    { "text": "Emergency Line",  "href": "tel:+12155550182", "className": "text-sm text-[#f87171] hover:text-white transition-colors font-semibold" },
+                    { "text": "Our Work",        "href": "#ap-gallery",      "className": "text-sm text-slate-400 hover:text-white transition-colors" },
+                    { "text": "FAQ",             "href": "#ap-faq",          "className": "text-sm text-slate-400 hover:text-white transition-colors" },
+                    { "text": "Request a Quote", "href": "#ap-contact",      "className": "text-sm text-slate-400 hover:text-white transition-colors" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "divider",
+              "enabled": true
+            },
+            {
+              "type": "split",
+              "enabled": true,
+              "ratio": "1:1",
+              "leftBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "© 2026 Atlantic Pro Plumbing LLC · All rights reserved",
+                  "align": "left",
+                  "size": "sm",
+                  "className": "text-xs text-slate-500"
+                }
+              ],
+              "rightBlocks": [
+                {
+                  "type": "paragraph",
+                  "enabled": true,
+                  "text": "1812 Walnut St, Philadelphia, PA 19103  ·  (215) 555-0182",
+                  "align": "right",
+                  "size": "sm",
+                  "className": "text-xs text-slate-500 text-right"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

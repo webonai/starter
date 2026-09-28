@@ -16,6 +16,23 @@ Open `http://localhost:3000`.
 To preview a template:
 - Query param: `http://localhost:3000?template=farm`
 - Or set local storage key: `webonai_template`
+- Additional templates now available: `retro`, `minimalist`
+
+## Dashboard / AI Integration Hooks
+
+Template and config can be injected at runtime without code changes:
+- Template key sources (in order): `?template=...`, `localStorage['webonai_template']`, `window.__WEBONAI_TEMPLATE_KEY`, `NEXT_PUBLIC_SITE_TEMPLATE`
+- Config override sources (in order): `?config=<base64-json-or-json>`, `localStorage['webonai_config_override']`, `window.__WEBONAI_CONFIG_OVERRIDE`, `NEXT_PUBLIC_SITE_CONFIG_JSON` / `NEXT_PUBLIC_SITE_CONFIG_B64`
+
+Enable config debug logs:
+- Set query param `?debugConfig=1`
+- Or env var `NEXT_PUBLIC_WEBONAI_DEBUG=1`
+
+Logs are prefixed with `[WEBONAI_CONFIG]` and include:
+- resolved template key source
+- template file load success/fallback status
+- whether runtime config override was applied
+- postMessage config updates from dashboard/editor
 
 ## How Rendering Works
 

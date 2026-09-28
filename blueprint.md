@@ -4,9 +4,7 @@
 
 ### 1) What this project is
 - A Next.js template renderer that loads a base config and merges a template override JSON.
-- It supports two rendering modes:
-  - Composed sections via `layout.sections[]` (recommended)
-  - Legacy section order via `layout.order` + `sections` (fallback)
+- The supported authoring model is block-based composition through `layout.sections[]` with `type: "blocks"`.
 
 ### 2) Config loading flow
 - Base config: `src/data/config.json`
@@ -14,24 +12,21 @@
 - Template key sources (priority):
   1. `?template=<key>` query param
   2. `localStorage['webonai_template']`
-  3. `NEXT_PUBLIC_SITE_TEMPLATE` or `NEXT_PUBLIC_SITE_CONFIG`
-  4. `default`
+  3. `window.__WEBONAI_TEMPLATE_KEY`
+  4. `NEXT_PUBLIC_SITE_TEMPLATE` or `NEXT_PUBLIC_SITE_CONFIG`
+  5. `default`
 - Merge behavior: deep object merge, arrays replaced by override arrays.
 
 ### 3) Rendering flow
 - Main renderer: `src/app/page.tsx`
-- Section registry includes legacy sections and `blocks`.
-- If `layout.sections[]` exists, it renders those items first-class.
-- Each composed item can:
-  - `source`: read from `sections[source]`
-  - `data`: inline section payload
+- Blocks renderer: `src/app/components/sections/Blocks.tsx`
+- Template layouts are defined via `layout.sections[]`.
+- Each section entry should be:
+  - `type: "blocks"`
+  - `enabled: true`
+  - `data`: section payload with `container`, `innerWrapper`, and `blocks[]`.
 
-### 4) Why blocks-first
-- Blocks makes structure composable in JSON (no per-template TSX edits for each layout idea).
-- New templates can be highly unique while sharing one renderer.
-- Better fit for AI-generated templates.
-
-### 5) Current block primitives
+### 4) Block primitives
 Implemented in `src/app/components/sections/Blocks.tsx`:
 - `heading`
 - `paragraph`
@@ -45,29 +40,48 @@ Implemented in `src/app/components/sections/Blocks.tsx`:
 - `split`
 - `heroOverlay`
 - `navBar`
+- `headerBar`
 - `formRow`
 - `linkList`
+- `socialIcons`
+- `statsRow`
+- `faqList`
+- `postGrid`
 
-### 6) Editing/visual editor integration
+### 5) Editing/visual editor integration
 - Editable attributes are attached with `editable()` from `src/lib/editable.ts`.
-- In iframe edit mode, elements expose `data-path` and `data-type` for selection.
-- Dashboard can push full config updates with postMessage (`WEBONAI_CONFIG_UPDATE`).
+- In iframe edit mode, elements expose `data-path` and `data-type`.
+- Dashboard can push full config updates via postMessage (`WEBONAI_CONFIG_UPDATE`).
 
 ---
 
-## Part 2: How To Write A Template (For Agent Use)
+## Part 2: Config Template Generation (For Agent Use)
 
-This section is intended for template-generation agents.
+### 1) Goal
+Generate a **template override config** at `public/templates/<templateKey>.json` that composes an entire page via block sections.
 
-### 1) Non-negotiable rules
-1. Keep template JSON small and focused: only override what you need.
-2. Prefer `layout.sections[]` with `type: "blocks"`.
-3. Set `layout.hiddenSections` to hide legacy sections not used.
-4. Use clear `id` values per section (`<theme>-<section-name>`).
-5. Use Unsplash (or allowed assets) for images.
-6. Keep text and class names readable and intentional.
+### 2) Non-negotiable rules
+1. Use block sections only: `layout.sections[*].type` must be `"blocks"`.
+2. Do not rely on legacy section ordering or legacy section data shape.
+3. Keep override JSON focused: only include fields being changed from base config.
+4. Use stable section IDs: `<templateKey>-<section-name>`.
+5. Every image must include meaningful `alt`.
+6. Keep mobile and desktop spacing intentional.
 
-### 2) Minimal template skeleton
+### 3) Generation workflow
+1. Load `src/data/config.json` and keep it as the fallback source of truth.
+2. Define the page structure as a list of block sections in `layout.sections`.
+3. For each section, set:
+   - `id`
+   - `type: "blocks"`
+   - `enabled: true`
+   - `data.container` (optional class/id)
+   - `data.innerWrapper` (layout width/spacing)
+   - `data.blocks` (actual content primitives)
+4. Add only necessary `meta` and `theme` overrides for branding/style.
+5. Validate JSON, render with `?template=<templateKey>`, and fix spacing/contrast/anchor issues.
+
+### 4) Output contract (minimum)
 ```json
 {
   "meta": {
@@ -75,23 +89,17 @@ This section is intended for template-generation agents.
     "description": "Template description"
   },
   "theme": {
-    "mode": "light",
-    "colors": {
-      "light": { "primary": "#..." },
-      "dark": { "primary": "#..." }
-    }
+    "mode": "light"
   },
   "layout": {
-    "order": [],
-    "hiddenSections": ["header","hero","features","testimonials","faq","blog","cta","footer"],
     "sections": [
       {
-        "id": "theme-nav",
+        "id": "template-nav",
         "type": "blocks",
         "enabled": true,
         "data": {
-          "container": { "enabled": true, "className": "..." },
-          "innerWrapper": { "enabled": true, "className": "..." },
+          "container": { "enabled": true, "className": "py-0 sm:py-0 lg:py-0" },
+          "innerWrapper": { "enabled": true, "className": "container mx-auto px-6 lg:px-8" },
           "blocks": []
         }
       }
@@ -100,58 +108,18 @@ This section is intended for template-generation agents.
 }
 ```
 
-### 3) Recommended composition pattern
-1. Nav section (`navBar`)
-2. Hero section (`heroOverlay` or `split`)
-3. Core content blocks (`split`, `cards`, `imageGrid`)
-4. CTA/lead capture (`formRow`)
-5. Footer links (`linkList` + `split`)
+### 5) Recommended section pattern
+1. Navigation (`headerBar` or `navBar`)
+2. Hero (`heroOverlay` or `split` + `heading` + `paragraph` + `buttonRow`)
+3. Core value sections (`cards`, `split`, `imageGrid`, `statsRow`)
+4. FAQ / trust (`faqList`, testimonials via `cards`)
+5. CTA (`buttonRow` or `formRow`)
+6. Footer (`split` + `linkList` + `socialIcons`)
 
-### 4) Block usage cheat sheet
-- `heroOverlay`: full image hero with overlaid content and optional corner notes.
-- `split`: two-column layouts (`ratio`: `1:1`, `2:1`, `1:2`).
-- `group`: cluster small related blocks with shared container class.
-- `cards`: service/features grids.
-- `imageGrid`: galleries/case studies.
-- `formRow`: email + button row.
-- `linkList`: nav/footer/menu link rows.
-
-### 5) Class strategy (important)
-- Use explicit `py-0 sm:py-0 lg:py-0` when a section must have zero vertical padding.
-- For left-aligned titles/text, set `align: "left"`.
-- Keep contrast strong for readability.
-- Keep mobile spacing intentional (`px-6`, `pt-*`, `pb-*`, etc.).
-
-### 6) Image strategy
-- Use consistent aspect ratios by context:
-  - Hero: `aspect-[16/9]`, `aspect-[21/9]`, or full `heroOverlay`
-  - Portrait: `aspect-[4/5]`
-  - Gallery: `aspect-[4/5]` or `aspect-[4/3]`
-- Always set meaningful `alt` text.
-
-### 7) Common mistakes to avoid
-- Mixing legacy sections and blocks without intent.
-- Leaving default spacing classes that cause oversized headers/blank gaps.
-- Using placeholders that render as garbage (`?` prefixes or broken emojis).
-- Hardcoding too many classes when not needed.
-
-### 8) Validation checklist before shipping
-1. JSON parses.
-2. `layout.sections` all enabled/typed correctly.
-3. Visual hierarchy works on mobile and desktop.
-4. No overlapping fixed header with hero content.
-5. No unreadable text (contrast check).
-6. Links/anchors resolve to existing IDs.
-
----
-
-## Blog in Blocks: Current Status
-Short answer: **not as a dedicated dynamic posts block yet**.
-
-- You can still render blog posts via legacy section component by adding an item like:
-  - `{"type":"blog","source":"blog"}`
-- Or create a blog-like layout manually using blocks (`heading`, `imageGrid`, `cards`, `buttonRow`).
-
-Important:
-- Dynamic post injection (`initialPosts`) currently feeds `sections.blog` and is used by the `Blog` section component.
-- If you need true dynamic blog inside blocks, add a new block primitive (e.g. `postGrid`) wired to the post source.
+### 6) Quality checklist
+1. JSON parses with no trailing commas.
+2. `layout.sections` entries are all valid block sections.
+3. All links and IDs resolve.
+4. Hero/header spacing is correct on mobile and desktop.
+5. Text contrast is readable in all major sections.
+6. No placeholder or malformed text artifacts.

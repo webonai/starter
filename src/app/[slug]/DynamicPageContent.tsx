@@ -28,8 +28,11 @@ export default function DynamicPageContent({ slug }: { slug: string }) {
     );
   }
 
-  const pageIndex = safeConfig.layout.pages.findIndex((p: any) => p.slug === slug);
-  const page = safeConfig.layout.pages[pageIndex];
+  // Most templates define no layout.pages; the /[slug] routes for template
+  // previews (e.g. /bakery) are still prerendered against them.
+  const pages: any[] = Array.isArray(safeConfig.layout.pages) ? safeConfig.layout.pages : [];
+  const pageIndex = pages.findIndex((p: any) => p.slug === slug);
+  const page = pages[pageIndex];
   const dynamicPage = safeConfig.sections?.dynamicPage || {};
 
   if (!page) {

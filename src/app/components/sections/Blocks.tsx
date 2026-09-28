@@ -46,6 +46,8 @@ type BlockItem = {
   text?: string;
   level?: 1 | 2 | 3;
   src?: string;
+  /** Video blocks: embed URL (e.g. YouTube) rendered in an iframe instead of <video>. */
+  href?: string;
   alt?: string;
   poster?: string;
   size?: 'sm' | 'md' | 'lg';
@@ -169,7 +171,9 @@ function renderIcon(icon?: string, className?: string) {
   }
 
   const normalizedName = toLucideComponentName(icon);
-  const iconMap = LucideIcons as Record<string, React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>>;
+  // The module namespace also exports non-icon helpers (Icon, createLucideIcon,
+  // icons, ...) whose types don't fit this shape, so go through unknown.
+  const iconMap = LucideIcons as unknown as Record<string, React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>>;
   const LucideIcon = iconMap[normalizedName] || iconMap[normalizedName.toLowerCase()] || Object.entries(iconMap).find(([name]) => name.toLowerCase() === normalizedName.toLowerCase())?.[1];
 
   if (LucideIcon) {

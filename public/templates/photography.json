@@ -438,7 +438,7 @@
       },
       "copyright": {
         "enabled": true,
-        "text": "© 2026 Lens Atelier",
+        "text": "Â© 2026 Lens Atelier",
         "className": "text-xs tracking-[0.12em] uppercase text-neutral-500"
       },
       "bottomLinksWrapper": {
